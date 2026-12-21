@@ -38,6 +38,7 @@ header{position:absolute;inset:24px 24px auto;display:flex;align-items:center;ju
 #list .learned svg{display:block}
 #list b{display:block;font-size:26px;line-height:32px}
 #list small{display:block;font-size:19px;line-height:26px;color:#e4e6eb}
+.tag{flex:none;width:64px;height:36px;margin:0 8px;border:2px solid #b0b3b8;border-radius:18px;font-family:inherit;font-size:18px;font-weight:600;line-height:32px;font-style:normal;text-align:center;color:#fff}
 .switch{flex:none;width:64px;height:36px;margin:0 8px;border-radius:18px;background:#4a4d53;position:relative}
 .switch:after{content:"";position:absolute;inset:4px auto 4px 4px;width:28px;border-radius:50%;background:#fff;transition:left .2s}
 [aria-pressed=true] .switch{background:#ffb347}

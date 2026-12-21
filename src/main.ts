@@ -1,6 +1,7 @@
 import { draw } from './draw'
 import { guides } from './guides'
 import type { Guide } from './guide'
+import { lang, missing, setLang, words, type Lang } from './i18n'
 import { Renderer } from './render'
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
@@ -24,6 +25,9 @@ let last = 0
 const read = (key: string) => { try { return localStorage.getItem('knot:' + key) ?? '' } catch { return '' } }
 const write = (key: string, value: string) => { try { localStorage.setItem('knot:' + key, value) } catch { /* private mode */ } }
 let handsFree = read('handsfree') === '1'
+const saved = read('lang')
+setLang(saved === 'tr' || saved === 'en' ? saved : (navigator.languages?.[0] ?? navigator.language ?? '').toLowerCase().startsWith('tr') ? 'tr' : 'en', guides)
+if (import.meta.env.DEV && missing(guides).length) console.error('Turkish text missing for', missing(guides))
 const learned = new Set(read('learned').split(' ').filter(Boolean))
 
 const TURN = 0.6, MOST = 1.2
@@ -35,28 +39,51 @@ function say(text: string): void {
   if (!handsFree || !('speechSynthesis' in window)) return
   speechSynthesis.cancel()
   const u = new SpeechSynthesisUtterance(text)
-  u.lang = 'en-US'
+  u.lang = words.voice
   u.rate = 0.95
   speechSynthesis.speak(u)
 }
 
 const list = $('list')
 function buildList(): void {
-  const row = (attrs: string, title: string, detail: string, art: string) => `<button ${attrs}>${art}<span><b>${title}</b><small>${detail}</small></span><svg viewBox="0 0 24 24" role="img" aria-label="Learned"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>`
-  let html = row('id="hands"', 'Hands-free', '', '<i class="switch"></i>'), group = ''
+  const row = (attrs: string, art: string) => `<button ${attrs}>${art}<span><b></b><small></small></span><svg viewBox="0 0 24 24" role="img"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>`
+  let html = row('id="hands"', '<i class="switch"></i>'), group = ''
   for (const g of guides) {
-    if (g.group !== group) html += `<h2>${group = g.group}</h2>`
-    html += row(`data-id="${g.id}"`, g.name, g.use, `<canvas width="144" height="144"></canvas>`)
+    if (g.group !== group) html += `<h2 data-group="${group = g.group}"></h2>`
+    html += row(`data-id="${g.id}"`, `<canvas width="144" height="144"></canvas>`)
   }
+  html += row('id="lang"', '<i class="tag" aria-hidden="true"></i>')
   list.innerHTML = html
   list.addEventListener('click', (e) => {
     const b = (e.target as Element).closest('button')
     if (b?.dataset.id) location.hash = b.dataset.id
-    else if (b?.id === 'hands') { handsFree = !handsFree; write('handsfree', handsFree ? '1' : '0'); showHands(); say('Hands-free on') }
+    else if (b?.id === 'hands') { handsFree = !handsFree; write('handsfree', handsFree ? '1' : '0'); showHands(); say(words.handsSaid) }
+    else if (b?.id === 'lang') { const to: Lang = lang === 'tr' ? 'en' : 'tr'; write('lang', to); setLang(to, guides); label() }
   })
   list.addEventListener('focusin', (e) => (e.target as Element).scrollIntoView({ block: 'center', behavior: 'smooth' }))
-  showHands()
+  label()
   showLearned()
+}
+/** All the words on screen, again whenever the language changes. */
+function label(): void {
+  for (const h of list.querySelectorAll<HTMLElement>('h2')) h.textContent = h.dataset.group === 'Ties' ? words.ties : words.ropes
+  for (const b of list.querySelectorAll<HTMLElement>('[data-id]')) {
+    const g = guides.find((x) => x.id === b.dataset.id)!
+    b.querySelector('b')!.textContent = g.name
+    b.querySelector('small')!.textContent = g.use
+  }
+  for (const svg of list.querySelectorAll('svg')) svg.setAttribute('aria-label', words.learned)
+  const l = $('lang')
+  l.lang = lang === 'tr' ? 'en' : 'tr'
+  l.querySelector('b')!.textContent = words.other
+  l.querySelector('i')!.textContent = lang === 'tr' ? 'EN' : 'TR'
+  l.querySelector('small')!.textContent = words.otherDetail
+  $('hands').querySelector('b')!.textContent = words.hands
+  $('all').textContent = words.all
+  $('prev').textContent = words.back
+  setPlaying(playing)
+  showHands()
+  show()
 }
 function showLearned(): void {
   for (const b of list.querySelectorAll<HTMLElement>('[data-id]')) b.classList.toggle('learned', learned.has(b.dataset.id!))
@@ -64,7 +91,7 @@ function showLearned(): void {
 function showHands(): void {
   const b = $('hands')
   b.setAttribute('aria-pressed', String(handsFree))
-  b.querySelector('small')!.textContent = handsFree ? 'On. Reads each step and moves on' : 'Off. You change the steps'
+  b.querySelector('small')!.textContent = handsFree ? words.handsOn : words.handsOff
 }
 /** Small pictures of the finished knots, drawn once by the same renderer. */
 function thumbnails(): void {
@@ -86,9 +113,10 @@ function show(): void {
   const s = guide.steps[step]
   $('title').textContent = s.title
   $('detail').textContent = s.detail
-  $('count').textContent = `${step + 1} of ${guide.steps.length}`
+  $('count').textContent = words.of(step + 1, guide.steps.length)
   progress.querySelectorAll('li').forEach((li, i) => { li.className = i === step ? 'now' : i < step ? 'done' : '' })
-  $('next').textContent = step === guide.steps.length - 1 ? 'Again' : 'Next'
+  $('name').textContent = guide.name
+  $('next').textContent = step === guide.steps.length - 1 ? words.again : words.next
   say(`${s.title}. ${s.detail}`)
 }
 function go(to: number): void {
@@ -102,7 +130,7 @@ const next = () => go(step + 1)
 const back = () => { if (step > 0) go(step - 1); else clock = 0 }
 function setPlaying(on: boolean): void {
   playing = on
-  $('play').textContent = on ? 'Pause' : 'Play'
+  $('play').textContent = on ? words.pause : words.play
   document.body.classList.toggle('still', !on)
 }
 
@@ -137,8 +165,8 @@ function hint(): void {
   if (seen >= 2) return
   write('hints', String(seen + 1))
   const h = $('hint')
-  h.textContent = !document.body.classList.contains('roomy') ? 'Left, right: steps. Up, down: turn it. Pinch: pause'
-    : matchMedia('(pointer: coarse)').matches ? 'Drag to turn it. Tap to pause' : 'Drag to turn it. Click to pause'
+  h.textContent = !document.body.classList.contains('roomy') ? words.hintGlasses
+    : matchMedia('(pointer: coarse)').matches ? words.hintTouch : words.hintMouse
   h.classList.add('on')
   setTimeout(() => h.classList.remove('on'), 6000)
 }

@@ -9,5 +9,6 @@
 - Hands-free mode: steps are read aloud and move on by themselves.
 - D-pad, keyboard, touch and mouse controls.
 - Layouts for phone and desktop.
+- English and Turkish, picked from the device language. Hands-free speaks in the same language.
 - Works offline. App icon and manifest.
 - Privacy, terms and data deletion page.

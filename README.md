@@ -31,6 +31,8 @@ The rope knots are for everyday jobs such as parcels, tents and washing lines. *
 | Pinch: pause | Enter | Tap |
 | Back: all knots | Esc | "All knots" |
 
+**English and Turkish.** Knot opens in Turkish when the device language is Turkish. The last row of the list switches the language.
+
 **Hands-free** (in the list) reads each step aloud and moves on after three loops. Finished lessons get a tick. Both are kept only on your device.
 
 ## Run it
