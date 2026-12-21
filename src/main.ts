@@ -25,6 +25,8 @@ let last = 0
 const read = (key: string) => { try { return localStorage.getItem('knot:' + key) ?? '' } catch { return '' } }
 const write = (key: string, value: string) => { try { localStorage.setItem('knot:' + key, value) } catch { /* private mode */ } }
 let handsFree = read('handsfree') === '1'
+let slow = read('slow') === '1'
+const SLOW = 0.6
 const saved = read('lang')
 setLang(saved === 'tr' || saved === 'en' ? saved : (navigator.languages?.[0] ?? navigator.language ?? '').toLowerCase().startsWith('tr') ? 'tr' : 'en', guides)
 if (import.meta.env.DEV && missing(guides).length) console.error('Turkish text missing for', missing(guides))
@@ -47,7 +49,7 @@ function say(text: string): void {
 const list = $('list')
 function buildList(): void {
   const row = (attrs: string, art: string) => `<button ${attrs}>${art}<span><b></b><small></small></span><svg viewBox="0 0 24 24" role="img"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>`
-  let html = row('id="hands"', '<i class="switch"></i>'), group = ''
+  let html = row('id="hands"', '<i class="switch"></i>') + row('id="slow"', '<i class="switch"></i>'), group = ''
   for (const g of guides) {
     if (g.group !== group) html += `<h2 data-group="${group = g.group}"></h2>`
     html += row(`data-id="${g.id}"`, `<canvas width="144" height="144"></canvas>`)
@@ -58,6 +60,7 @@ function buildList(): void {
     const b = (e.target as Element).closest('button')
     if (b?.dataset.id) location.hash = b.dataset.id
     else if (b?.id === 'hands') { handsFree = !handsFree; write('handsfree', handsFree ? '1' : '0'); showHands(); say(words.handsSaid) }
+    else if (b?.id === 'slow') { slow = !slow; write('slow', slow ? '1' : '0'); showHands() }
     else if (b?.id === 'lang') { const to: Lang = lang === 'tr' ? 'en' : 'tr'; write('lang', to); setLang(to, guides); label() }
   })
   list.addEventListener('focusin', (e) => (e.target as Element).scrollIntoView({ block: 'center', behavior: 'smooth' }))
@@ -79,19 +82,25 @@ function label(): void {
   l.querySelector('i')!.textContent = lang === 'tr' ? 'EN' : 'TR'
   l.querySelector('small')!.textContent = words.otherDetail
   $('hands').querySelector('b')!.textContent = words.hands
+  $('slow').querySelector('b')!.textContent = words.slow
   $('all').textContent = words.all
   $('prev').textContent = words.back
   setPlaying(playing)
   showHands()
+  showLearned()
   show()
 }
 function showLearned(): void {
   for (const b of list.querySelectorAll<HTMLElement>('[data-id]')) b.classList.toggle('learned', learned.has(b.dataset.id!))
+  const done = guides.filter((g) => learned.has(g.id)).length
+  $('done').textContent = done ? words.count(done, guides.length) : ''
 }
 function showHands(): void {
-  const b = $('hands')
+  const b = $('hands'), s = $('slow')
   b.setAttribute('aria-pressed', String(handsFree))
   b.querySelector('small')!.textContent = handsFree ? words.handsOn : words.handsOff
+  s.setAttribute('aria-pressed', String(slow))
+  s.querySelector('small')!.textContent = slow ? words.slowOn : words.slowOff
 }
 /** Small pictures of the finished knots, drawn once by the same renderer. */
 function thumbnails(): void {
@@ -180,7 +189,7 @@ function frame(now: number): void {
   const dt = Math.min(0.1, Math.max(0, now - last) / 1000)
   last = now
   const s = guide.steps[step], total = HOLD_BEFORE + s.seconds + HOLD_AFTER
-  if (playing) clock += dt
+  if (playing) clock += dt * (slow ? SLOW : 1)
   if (clock >= total) {
     clock = 0
     if (step === guide.steps.length - 1 && !learned.has(guide.id)) { learned.add(guide.id); write('learned', [...learned].join(' ')) }

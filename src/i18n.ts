@@ -8,6 +8,8 @@ const en = {
   next: 'Next', again: 'Again', back: 'Back', play: 'Play', pause: 'Pause', all: 'All knots',
   hintGlasses: 'Left, right: steps. Up, down: turn it. Pinch: pause', hintTouch: 'Drag to turn it. Tap to pause', hintMouse: 'Drag to turn it. Click to pause',
   other: 'Türkçe', otherDetail: 'Dili değiştir', voice: 'en-US',
+  slow: 'Slow motion', slowOn: 'On. Every move at 60% speed', slowOff: 'Off. Normal speed',
+  count: (n: number, t: number) => `${n} of ${t} learned`,
 }
 type Words = typeof en
 const tr: Words = {
@@ -16,6 +18,8 @@ const tr: Words = {
   next: 'İleri', again: 'Baştan', back: 'Geri', play: 'Oynat', pause: 'Durdur', all: 'Tüm düğümler',
   hintGlasses: 'Sağ, sol: adımlar. Yukarı, aşağı: çevir. Çimdik: durdur', hintTouch: 'Çevirmek için sürükle. Durdurmak için dokun', hintMouse: 'Çevirmek için sürükle. Durdurmak için tıkla',
   other: 'English', otherDetail: 'Change the language', voice: 'tr-TR',
+  slow: 'Ağır çekim', slowOn: 'Açık. Her hareket %60 hızda', slowOff: 'Kapalı. Normal hız',
+  count: (n, t) => `${n}/${t} öğrenildi`,
 }
 
 type Lesson = [name: string, use: string, steps: [title: string, detail: string][]]
