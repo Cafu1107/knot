@@ -1,0 +1,61 @@
+# Knot
+
+**Tie a tie, or a rope knot, step by step in 3D, on Meta Ray-Ban Display glasses.**
+
+![Four lessons: half Windsor, four-in-hand, bow tie and bowline](docs/preview.png)
+
+Knot is a small web app for the 600×600 display of Meta Ray-Ban Display glasses. Each lesson plays the next move as a short 3D loop. You keep your hands on the tie, then pinch or swipe for the next step.
+
+> **Status: experimental.** The lessons have been checked on screen and in a rope simulation. They have **not yet been tried with a real tie, a real rope or the real glasses.** Please open an issue if a step looks wrong.
+
+## Lessons
+
+| Ties | Rope knots |
+| --- | --- |
+| Four-in-hand | Bowline |
+| Half Windsor | Square knot |
+| Windsor | Two half hitches |
+| Bow tie | Taut-line hitch |
+| | Clove hitch |
+| | Sheet bend |
+| | Figure-eight |
+
+The rope knots are for everyday jobs such as parcels, tents and washing lines. **Do not use Knot to learn climbing, rescue or lifting knots.**
+
+## Controls
+
+| Glasses (Neural Band) | Keyboard | Phone or desktop |
+| --- | --- | --- |
+| Swipe left / right: step | ← / → | Buttons under the picture |
+| Swipe up / down: turn the view | ↑ / ↓ | Drag |
+| Pinch: pause | Enter | Tap |
+| Back: all knots | Esc | "All knots" |
+
+**Hands-free** (in the list) reads each step aloud and moves on after three loops. Finished lessons get a tick. Both are kept only on your device.
+
+## Run it
+
+```sh
+npm install
+npm run dev      # http://localhost:4180
+npm run build    # static site in dist/
+```
+
+Open a lesson directly with its id, for example `#bowline`.
+
+## How it works
+
+- **No framework and no 3D library.** A small WebGL2 renderer draws the ties as ribbons and the ropes as tubes. The build is about 80 kB (about 47 kB gzipped).
+- **Ties** are a few control points per step, laid along a curve with a fixed length. In-between poses are blended to make each move.
+- **Ropes** are drawn loose with their crossings in [tools/knots.mjs](tools/knots.mjs). Then [tools/bake.mjs](tools/bake.mjs) tightens them in a small rope simulation, so the rope never passes through itself. Its output is [src/rope-data.ts](src/rope-data.ts).
+  - The simulation cannot prove a knot is the right one. Each knot's over and under order was checked by hand against its definition.
+- Black is see-through on the glasses, so everything is drawn on black and the shirt is only a few lines.
+- After the first visit the app works offline. A service worker keeps a copy.
+
+## Privacy
+
+Knot collects nothing and has no server. See [privacy, terms and data deletion](public/privacy.html).
+
+## License
+
+[MIT](LICENSE)

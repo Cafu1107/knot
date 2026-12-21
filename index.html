@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=600">
+<meta name="mrbd-web-app-capable" content="yes">
+<meta name="description" content="Tie knots and neckties with your hands free, step by step in moving 3D.">
+<title>Knot</title>
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<section id="stage">
+  <canvas id="gl" width="600" height="600" aria-hidden="true"></canvas>
+  <header><span id="name"></span><span id="count"></span></header>
+  <p id="hint" role="status"></p>
+  <svg id="paused" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 12h5v24h-5zM27 12h5v24h-5z"/></svg>
+  <div id="caption" aria-live="polite"><h1 id="title"></h1><p id="detail"></p></div>
+  <ol id="progress" aria-hidden="true"></ol>
+</section>
+<main id="menu"><h1>Knot</h1><div id="list"></div></main>
+<nav id="desk"><button id="all">All knots</button><button id="prev">Back</button><button id="play">Pause</button><button id="next">Next</button></nav>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

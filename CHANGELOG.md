@@ -1,0 +1,13 @@
+# Changelog
+
+## 0.1.0 (unreleased)
+
+- 11 lessons:
+  - Ties: four-in-hand, half Windsor, Windsor, bow tie.
+  - Rope knots: bowline, square knot, two half hitches, taut-line hitch, clove hitch, sheet bend, figure-eight.
+- Knot list with 3D thumbnails and a tick for finished lessons.
+- Hands-free mode: steps are read aloud and move on by themselves.
+- D-pad, keyboard, touch and mouse controls.
+- Layouts for phone and desktop.
+- Works offline. App icon and manifest.
+- Privacy, terms and data deletion page.
