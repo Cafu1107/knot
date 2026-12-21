@@ -10,6 +10,12 @@ Knot is a small web app for the 600×600 display of Meta Ray-Ban Display glasses
 
 > **Status: experimental.** The lessons have been checked on screen and in a rope simulation. They have **not yet been tried with a real tie, a real rope or the real glasses.** Please open an issue if a step looks wrong.
 
+## Try it
+
+**On your computer:** open the app in Chrome and turn on Meta's [Ray-Ban Display Simulator](https://chromewebstore.google.com/detail/meta-ray-ban-display-simu/jpjlmmodokemlepklkdbimceggpbjcll) extension. The arrow keys are the thumb swipes, Enter is the pinch, Escape is back.
+
+**On your glasses:** in the Meta AI app go to **Devices** → **Display Glasses settings** → **App connections** → **Web apps** → **Add a web app**, and enter the name *Knot* with the app's address.
+
 ## Lessons
 
 ![Four lessons: half Windsor, four-in-hand, bow tie and bowline](docs/preview.png)

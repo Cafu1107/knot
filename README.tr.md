@@ -10,6 +10,12 @@ Knot, Meta Ray-Ban Display gözlüğün 600×600 ekranı için küçük bir web 
 
 > **Durum: deneysel.** Dersler ekranda ve bir ip simülasyonunda kontrol edildi. Henüz **gerçek kravat, gerçek ip ya da gerçek gözlükle denenmedi.** Yanlış görünen bir adım varsa issue aç.
 
+## Dene
+
+**Bilgisayarında:** uygulamayı Chrome'da aç ve Meta'nın [Ray-Ban Display Simulator](https://chromewebstore.google.com/detail/meta-ray-ban-display-simu/jpjlmmodokemlepklkdbimceggpbjcll) eklentisini aç. Ok tuşları parmak kaydırma, Enter çimdik, Escape geri tuşudur.
+
+**Gözlüğünde:** Meta AI uygulamasında **Devices** → **Display Glasses settings** → **App connections** → **Web apps** → **Add a web app** yolunu izle, ad olarak *Knot* yaz ve uygulamanın adresini gir.
+
 ## Dersler
 
 | Kravatlar | İp düğümleri |
