@@ -15,11 +15,11 @@ Knot, Meta Ray-Ban Display gözlüğün 600×600 ekranı için küçük bir web 
 | Kravatlar | İp düğümleri |
 | --- | --- |
 | Basit düğüm (four-in-hand) | İzbarço (bowline) |
-| Pratt (Shelby) | Camadan bağı |
-| Yarım Windsor | İki yarım kroç |
-| Windsor | Gergi bağı |
-| Papyon | Kazık bağı |
-| | Iskota bağı |
+| Yarım Windsor | Camadan bağı |
+| Windsor | İki yarım kroç |
+| Pratt (Shelby) | Gergi bağı |
+| Oriental | Kazık bağı |
+| Papyon | Iskota bağı |
 | | Sekiz düğümü |
 
 İp düğümleri paket, çadır ve çamaşır ipi gibi günlük işler için. **Knot'u tırmanma, kurtarma ya da yük kaldırma düğümlerini öğrenmek için kullanma.**

@@ -33,6 +33,12 @@ const begin = (cm: number): [string, string][] => [
   ['Dar ucun üstünden geç', 'Geniş uç soluna gider'],
 ]
 const turkish: Record<string, Lesson> = {
+  oriental: ['Oriental', 'En küçüğü, kalın kravatlar için', [
+    ['Geniş uç sağında, ters', 'Dikiş dışarıda, ayna gibi. Geniş uç dar uçtan epey aşağıda.'],
+    ['Dar ucun altından geç', 'Geniş uç soluna gider'],
+    ['Önden geç', 'Dar ucun üstünden, sağına'],
+    ...tighten,
+  ]],
   'four-in-hand': ['Basit düğüm', 'Her gün için kravat düğümü', [
     ...begin(30),
     ['Arkadan dolan', 'Dar ucun altından, yine sağına'],

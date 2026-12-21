@@ -17,11 +17,11 @@ Knot is a small web app for the 600×600 display of Meta Ray-Ban Display glasses
 | Ties | Rope knots |
 | --- | --- |
 | Four-in-hand | Bowline |
-| Pratt (Shelby) | Square knot |
-| Half Windsor | Two half hitches |
-| Windsor | Taut-line hitch |
-| Bow tie | Clove hitch |
-| | Sheet bend |
+| Half Windsor | Square knot |
+| Windsor | Two half hitches |
+| Pratt (Shelby) | Taut-line hitch |
+| Oriental | Clove hitch |
+| Bow tie | Sheet bend |
 | | Figure-eight |
 
 The rope knots are for everyday jobs such as parcels, tents and washing lines. **Do not use Knot to learn climbing, rescue or lifting knots.**
