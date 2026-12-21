@@ -2,6 +2,8 @@
 
 **Tie a tie, or a rope knot, step by step in 3D, on Meta Ray-Ban Display glasses.**
 
+[Türkçe](README.tr.md)
+
 <img src="docs/demo.gif" width="360" alt="Knot on a 600×600 glasses display: pick a lesson, step through the four-in-hand, turn the view">
 
 Knot is a small web app for the 600×600 display of Meta Ray-Ban Display glasses. Each lesson plays the next move as a short 3D loop. You keep your hands on the tie, then pinch or swipe for the next step.
@@ -61,6 +63,10 @@ Open a lesson directly with its id, for example `#bowline`.
 ## Privacy
 
 Knot collects nothing and has no server. See [privacy, terms and data deletion](public/privacy.html).
+
+## Store
+
+The store text, screenshots and a checklist are in [docs/store-listing.md](docs/store-listing.md).
 
 ## License
 
