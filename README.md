@@ -13,10 +13,10 @@ Knot is a small web app for the 600×600 display of Meta Ray-Ban Display glasses
 | Ties | Rope knots |
 | --- | --- |
 | Four-in-hand | Bowline |
-| Half Windsor | Square knot |
-| Windsor | Two half hitches |
-| Bow tie | Taut-line hitch |
-| | Clove hitch |
+| Pratt (Shelby) | Square knot |
+| Half Windsor | Two half hitches |
+| Windsor | Taut-line hitch |
+| Bow tie | Clove hitch |
 | | Sheet bend |
 | | Figure-eight |
 

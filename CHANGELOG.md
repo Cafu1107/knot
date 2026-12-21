@@ -2,8 +2,8 @@
 
 ## 0.1.0 (unreleased)
 
-- 11 lessons:
-  - Ties: four-in-hand, half Windsor, Windsor, bow tie.
+- 12 lessons:
+  - Ties: four-in-hand, Pratt, half Windsor, Windsor, bow tie.
   - Rope knots: bowline, square knot, two half hitches, taut-line hitch, clove hitch, sheet bend, figure-eight.
 - Knot list with 3D thumbnails and a tick for finished lessons.
 - Hands-free mode: steps are read aloud and move on by themselves.

@@ -2,6 +2,6 @@ import { fourInHand } from './four-in-hand'
 import { bowTie } from './bow-tie'
 import type { Guide } from './guide'
 import { ropes } from './ropes'
-import { halfWindsor, windsor } from './windsor'
+import { halfWindsor, prattKnot, windsor } from './windsor'
 
-export const guides: Guide[] = [fourInHand, halfWindsor, windsor, bowTie, ...ropes]
+export const guides: Guide[] = [fourInHand, prattKnot, halfWindsor, windsor, bowTie, ...ropes]
