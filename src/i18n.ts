@@ -122,6 +122,10 @@ const turkish: Record<string, Lesson> = {
   ]],
 }
 
+/** The Turkish lessons as written, for the tests. */
+export const turkishLessons: Readonly<Record<string, Lesson>> = turkish
+export const allWords = { en, tr } as const
+
 const english = new Map<string, Lesson>()
 export let words: Words = en
 export let lang: Lang = 'en'
