@@ -59,8 +59,18 @@ Bir dersi doğrudan adıyla açabilirsin, örneğin `#bowline`.
 - **Kravatlar** her adım için birkaç kontrol noktasıdır. Bu noktalar sabit uzunlukta bir eğri boyunca dizilir, ara pozlar karıştırılarak hareket oluşur.
 - **İpler** gevşek hâlde, kesişmeleriyle birlikte [tools/knots.mjs](tools/knots.mjs) içinde çizilir. [tools/bake.mjs](tools/bake.mjs) onları küçük bir ip simülasyonunda sıkar; ip kendi içinden geçmez.
   - Simülasyon bir düğümün doğru düğüm olduğunu kanıtlayamaz. Her düğümün üst/alt geçiş sırası tanımıyla elle karşılaştırıldı.
+  - `node tools/bake.mjs --check` (CI'da ve her yayından önce çalışır) bir ip farklı geçerse hata verir: sekiz düğümü ve camadan düğümü standart sıralarına, diğer beşi elle kontrol edildiklerinde sabitlenen sıraya göre. `src/rope-data.ts` çizimlerden eskiyse de hata verir.
+  - Henüz hiçbir ders gerçek bir kravat ya da iple denenmedi. Bu test mağazaya çıkmadan önce yapılacak.
 - Gözlükte siyah saydam görünür. Bu yüzden her şey siyah üstüne çizilir, gömlek yalnızca birkaç çizgidir.
-- İlk açılıştan sonra internetsiz çalışır.
+- İlk açılıştan sonra internetsiz çalışır. Her derleme yeni bir önbellek alır, böylece güncellemeler cihaza ulaşır.
+
+## Testler
+
+```sh
+npm test                       # her adımın Türkçesi var, her ders çizilebiliyor
+node tools/bake.mjs --check    # ip düğümleri doğru geçiyor, pişmiş veri güncel
+node tools/budget.mjs          # derlemeden sonra: JS + CSS sıkıştırılmış 100 kB altında
+```
 
 ## Gizlilik
 

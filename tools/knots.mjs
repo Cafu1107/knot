@@ -3,8 +3,9 @@
  *
  * expect: the over/under order along each rope, taken from the knot's standard diagram. `node tools/bake.mjs --check`
  *         fails when a layout no longer crosses that way.
- * pinned: the order these layouts produce today, NOT yet checked against a knot reference. It only catches an
- *         accidental change to a layout; the lesson itself still needs the real-rope test (see README).
+ * pinned: the order these layouts produce today. It was compared with each knot's definition by hand when the lesson
+ *         was made, but not against a written reference order like `expect`. It catches an accidental change to a
+ *         layout; the lesson itself still needs the real-rope test (see README).
  */
 export const R = 0.12
 export const BAR = 0.36

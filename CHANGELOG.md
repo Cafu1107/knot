@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- The offline cache is renewed with every build, so a new privacy text, icon or manifest reaches devices that already have the app.
+- Tests: every lesson has Turkish text for every step, switching languages round-trips, every step draws.
+- `node tools/bake.mjs --check` fails when a rope knot crosses in the wrong order or the baked data is stale; CI and the Pages deploy run it.
+- CI with a size budget (JS + CSS under 100 kB gzipped); actions pinned to commit SHAs; Dependabot.
+
 ## 0.1.0 (unreleased)
 
 - 13 lessons:

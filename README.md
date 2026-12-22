@@ -63,8 +63,18 @@ Open a lesson directly with its id, for example `#bowline`.
 - **Ties** are a few control points per step, laid along a curve with a fixed length. In-between poses are blended to make each move.
 - **Ropes** are drawn loose with their crossings in [tools/knots.mjs](tools/knots.mjs). Then [tools/bake.mjs](tools/bake.mjs) tightens them in a small rope simulation, so the rope never passes through itself. Its output is [src/rope-data.ts](src/rope-data.ts).
   - The simulation cannot prove a knot is the right one. Each knot's over and under order was checked by hand against its definition.
+  - `node tools/bake.mjs --check` (run by CI and before every deploy) fails if a rope crosses differently: the figure eight and the square knot against their standard order, the other five against the order pinned when they were checked. It also fails if `src/rope-data.ts` is older than the layouts.
+  - No lesson has been tied with a real tie or rope yet. That test comes before any store release.
 - Black is see-through on the glasses, so everything is drawn on black and the shirt is only a few lines.
-- After the first visit the app works offline. A service worker keeps a copy.
+- After the first visit the app works offline. A service worker keeps a copy; every build gets a new cache, so updates reach the device.
+
+## Tests
+
+```sh
+npm test                       # Turkish text for every step, every lesson draws
+node tools/bake.mjs --check    # rope knots cross the right way, baked data is current
+node tools/budget.mjs          # after a build: JS + CSS under 100 kB gzipped
+```
 
 ## Privacy
 
