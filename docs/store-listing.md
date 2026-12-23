@@ -32,10 +32,10 @@ Knot works offline after the first visit, in English and Turkish. It has no acco
 **Keywords:** tie, necktie, bow tie, Windsor, knot, rope, bowline, camping, how to
 
 **Links:**
-- Website: https://cafu1107.github.io/knot/
-- Privacy policy: https://cafu1107.github.io/knot/privacy.html#privacy
-- Terms: https://cafu1107.github.io/knot/privacy.html#terms
-- Data deletion: https://cafu1107.github.io/knot/privacy.html#deletion
+- Website: https://cankaragoz11.github.io/knot/
+- Privacy policy: https://cankaragoz11.github.io/knot/privacy.html#privacy
+- Terms: https://cankaragoz11.github.io/knot/privacy.html#terms
+- Data deletion: https://cankaragoz11.github.io/knot/privacy.html#deletion
 
 **Data and permissions:** no data collected, no camera, no microphone, no location. Settings stay in the browser's local storage on the device. Speech uses the device's own text-to-speech.
 
