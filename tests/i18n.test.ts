@@ -43,6 +43,7 @@ describe('interface words', () => {
       if (typeof t === 'string') expect(t.trim(), key).not.toBe('')
       else if (typeof t === 'object') expect(Object.keys(t)).toEqual(Object.keys(value))
       else if (key === 'heightOn') expect((t as (a: number, b: number) => string)(180, 71)).toContain('180')
+      else if (key.startsWith('remember')) expect((t as (a: unknown) => string)(42)).toContain('42')
       else expect((t as (a: number, b: number) => string)(2, 5)).toMatch(/2.*5/)
     }
   })

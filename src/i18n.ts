@@ -16,6 +16,7 @@ const en = {
   count: (n: number, t: number) => `${n} of ${t} learned`,
   which: 'Which knot?', whichDetail: 'A few questions, then a suggestion', suggested: 'Try this one', suggestedMany: 'Try one of these', restart: 'Start again',
   height: 'Your height', heightOff: 'Not set. Sets how low the tie starts', heightOn: (cm: number, inches: number) => `${cm} cm (${Math.floor(inches / 12)} ft ${inches % 12} in)`,
+  remember: (name: string) => `Still know it? ${name}`, rememberDetail: (days: number) => `You last watched it ${days} days ago`,
   tall: 'At your height a Windsor can end up short. The second one uses less of the tie.',
   questions: { kind: 'What are you tying?', collar: 'Which collar?', cloth: 'How thick is the tie?', job: 'What should it do?' } as Questions,
   answers: {
@@ -37,6 +38,7 @@ const tr: Words = {
   count: (n, t) => `${n}/${t} öğrenildi`,
   which: 'Hangi düğüm?', whichDetail: 'Birkaç soru, sonra bir öneri', suggested: 'Bunu dene', suggestedMany: 'Bunlardan birini dene', restart: 'Baştan başla',
   height: 'Boyun', heightOff: 'Seçilmedi. Kravatın ne kadar aşağıdan başlayacağını ayarlar', heightOn: (cm) => `${cm} cm`,
+  remember: (name) => `Hatırlıyor musun? ${name}`, rememberDetail: (days) => `En son ${days} gün önce izledin`,
   tall: 'Senin boyunda Windsor kısa kalabilir. İkincisi kravatın daha azını kullanır.',
   questions: { kind: 'Ne bağlayacaksın?', collar: 'Yakan nasıl?', cloth: 'Kravat ne kadar kalın?', job: 'Ne işe yarasın?' },
   answers: {

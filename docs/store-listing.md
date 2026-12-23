@@ -52,7 +52,7 @@ Kravat, papyon ya da ip düğümü bağlamayı, ellerin işle meşgulken öğren
 Knot her hareketi ekranında kısa bir 3D döngü olarak gösterir. Sonraki adım için kaydır, düğümü çevirmek için yukarı ya da aşağı kaydır, durdurmak için çimdik yap. Eller serbest modunda adımlar sesli okunur ve kendiliğinden ilerler. Ağır çekim her hareketi %60 hızda oynatır.
 
 Dersler:
-- Kravatlar: basit düğüm, yarım Windsor, Windsor, Pratt, Oriental ve papyon.
-- Günlük işler için ip düğümleri: izbarço, camadan bağı, iki yarım kroç, gergi bağı, kazık bağı, ıskota bağı ve sekiz düğümü.
+- Kravatlar: basit düğüm, yarım Windsor, Windsor, Pratt, Kelvin, Oriental ve papyon.
+- Günlük işler için ip düğümleri: izbarço, camadan bağı, iki yarım kroç, gergi bağı, kazık bağı, ıskota bağı, balıkçı düğümü ve sekiz düğümü. Bir de kaçınılacak hata: yanlış camadan.
 
 Knot ilk açılıştan sonra internetsiz çalışır. Türkçe ve İngilizce dillerinde kullanılabilir. Hesap, reklam ve takip yoktur. Tırmanma, kurtarma ya da kaldırma düğümlerini öğrenmek için kullanma.

@@ -5,6 +5,7 @@ import type { Guide } from './guide'
 import { fill, HEIGHTS, nextHeight, TALL } from './height'
 import { lang, missing, setLang, words, type Lang } from './i18n'
 import { Renderer } from './render'
+import { due, readReviews, watched } from './review'
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 const params = new URLSearchParams(location.search)
@@ -34,6 +35,8 @@ const saved = read('lang')
 setLang(saved === 'tr' || saved === 'en' ? saved : (navigator.languages?.[0] ?? navigator.language ?? '').toLowerCase().startsWith('tr') ? 'tr' : 'en', guides)
 if (import.meta.env.DEV && missing(guides).length) console.error('Turkish text missing for', missing(guides))
 const learned = new Set(read('learned').split(' ').filter(Boolean))
+let reviews = readReviews(read('review'), learned, Date.now())
+if (learned.size) write('review', JSON.stringify(reviews))
 
 const TURN = 0.6, MOST = 1.2
 let turn = 0
@@ -52,7 +55,7 @@ function say(text: string): void {
 const list = $('list')
 const row = (attrs: string, art: string) => `<button ${attrs}>${art}<span><b></b><small></small></span><svg viewBox="0 0 24 24" role="img"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>`
 function buildList(): void {
-  let html = row('id="which"', '<i class="tag" aria-hidden="true">?</i>') + row('id="hands"', '<i class="switch"></i>') + row('id="slow"', '<i class="switch"></i>'), group = ''
+  let html = row('id="review" hidden', '<i class="tag" aria-hidden="true">↻</i>') + row('id="which"', '<i class="tag" aria-hidden="true">?</i>') + row('id="hands"', '<i class="switch"></i>') + row('id="slow"', '<i class="switch"></i>'), group = ''
   for (const g of guides) {
     if (g.group !== group) html += `<h2 data-group="${group = g.group}"></h2>` + (group === 'Ties' ? row('id="height"', '<i class="tag" aria-hidden="true">cm</i>') : '')
     html += row(`data-id="${g.id}"`, `<canvas width="144" height="144"></canvas>`)
@@ -62,6 +65,7 @@ function buildList(): void {
   list.addEventListener('click', (e) => {
     const b = (e.target as Element).closest('button')
     if (b?.dataset.id) location.hash = b.dataset.id
+    else if (b?.id === 'review') location.hash = b.dataset.lesson!
     else if (b?.id === 'which') location.hash = 'which'
     else if (b?.id === 'height') setHeight(1)
     else if (b?.id === 'hands') { handsFree = !handsFree; write('handsfree', handsFree ? '1' : '0'); showHands(); say(words.handsSaid) }
@@ -101,6 +105,14 @@ function label(): void {
 function showLearned(): void {
   for (const b of list.querySelectorAll<HTMLElement>('[data-id]')) b.classList.toggle('learned', learned.has(b.dataset.id!))
   const done = guides.filter((g) => learned.has(g.id)).length
+  // The granny knot is there as a mistake; nobody has to remember it.
+  const ask = due(reviews, guides.filter((g) => g.id !== 'granny').map((g) => g.id), Date.now()), card = $('review')
+  card.hidden = !ask
+  if (ask) {
+    card.dataset.lesson = ask.id
+    card.querySelector('b')!.textContent = words.remember(guides.find((g) => g.id === ask.id)!.name)
+    card.querySelector('small')!.textContent = words.rememberDetail(ask.days)
+  }
   $('done').textContent = done ? words.count(done, guides.length) : ''
 }
 function showHands(): void {
@@ -192,11 +204,14 @@ const next = () => go(step + 1)
 const back = () => { if (step > 0) go(step - 1); else clock = 0 }
 function setPlaying(on: boolean): void {
   playing = on
+  if (on && guide && clock >= HOLD_BEFORE + guide.steps[step].seconds + HOLD_AFTER) clock = 0
   $('play').textContent = on ? words.pause : words.play
   document.body.classList.toggle('still', !on)
 }
 
 let opened = ''
+/** This visit has already counted as watching the lesson to its end */
+let finished = false
 function route(): void {
   const g = guides.find((x) => x.id === location.hash.slice(1)) ?? null
   const was = opened
@@ -210,6 +225,7 @@ function route(): void {
     progress.replaceChildren(...g.steps.map(() => document.createElement('li')))
     cam = [...g.steps[0].camera]
     turn = turned = 0
+    finished = false
     hint()
     ;(document.activeElement as HTMLElement | null)?.blur()
     go(Number(params.get('step') ?? 1) - 1)
@@ -222,7 +238,7 @@ function route(): void {
   } else {
     if ('speechSynthesis' in window) speechSynthesis.cancel()
     showLearned()
-    const b = asking && !was && !answers.length ? $('which') : list.querySelector<HTMLElement>(`[data-id="${was || guides[0].id}"]`)!
+    const b = asking && !was && !answers.length ? $('which') : !was && !$('review').hidden ? $('review') : list.querySelector<HTMLElement>(`[data-id="${was || guides[0].id}"]`)!
     asking = false
     b.focus({ preventScroll: true })
     b.scrollIntoView({ block: 'center' })
@@ -256,8 +272,16 @@ function frame(now: number): void {
   const s = guide.steps[step], total = HOLD_BEFORE + s.seconds + HOLD_AFTER
   if (playing) clock += dt * (slow ? SLOW : 1)
   if (clock >= total) {
-    clock = 0
-    if (step === guide.steps.length - 1 && !learned.has(guide.id)) { learned.add(guide.id); write('learned', [...learned].join(' ')) }
+    if (step === guide.steps.length - 1 && !finished) {
+      finished = true
+      learned.add(guide.id)
+      write('learned', [...learned].join(' '))
+      reviews = watched(reviews, guide.id, Date.now())
+      write('review', JSON.stringify(reviews))
+    }
+    // With reduced motion a move plays once and rests on its last frame. Hands-free still has to move on.
+    if (calm.matches && !handsFree) setPlaying(false)
+    else clock = 0
     if (++loops >= LOOPS && handsFree && step < guide.steps.length - 1) return void (next(), schedule())
   }
   const t = frozen ?? ease(Math.min(1, Math.max(0, (clock - HOLD_BEFORE) / s.seconds)))
@@ -280,7 +304,7 @@ addEventListener('keydown', (e) => {
     if (here === picks && (e.key === 'Escape' || e.key === 'Backspace' || e.key === 'ArrowLeft')) { e.preventDefault(); return close() }
     if (document.activeElement?.id === 'height' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); return setHeight(e.key === 'ArrowRight' ? 1 : -1) }
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return
-    const all = [...here.querySelectorAll('button')], i = all.indexOf(document.activeElement as HTMLButtonElement)
+    const all = [...here.querySelectorAll<HTMLButtonElement>('button:not([hidden])')], i = all.indexOf(document.activeElement as HTMLButtonElement)
     all[Math.min(all.length - 1, Math.max(0, i + (e.key === 'ArrowDown' ? 1 : -1)))].focus({ preventScroll: true })
   } else if (e.key === 'ArrowRight') next()
   else if (e.key === 'ArrowLeft') back()

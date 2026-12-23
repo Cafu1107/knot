@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- A quiet reminder at the top of the list when a finished lesson was last watched 3 days ago, then 7, 21 and 60. No notifications; it stays on the device.
+- With reduced motion set on the device, each move plays once and rests instead of looping. With more contrast set, rows get outlines and text turns white.
 - Three new lessons: the Kelvin tie knot, the fisherman's knot, and the granny knot, which shows the common mistake in a square knot.
 - The rope check also computes each knot's determinant, which proves that the drawn rope really is that knot.
 - "Which knot?": two or three questions about the collar and the tie, or about the job of the rope, then one or two lessons to try.

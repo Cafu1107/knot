@@ -53,4 +53,14 @@ header{position:absolute;inset:24px 24px auto;display:flex;align-items:center;ju
 [aria-pressed=true] .switch{background:#ffb347}
 [aria-pressed=true] .switch:after{left:32px}
 .roomy #menu,.roomy #list{height:max(600px,var(--tall,600px))}
+[hidden]{display:none!important}
+@media (prefers-contrast:more){
+#list button>*,#answers button>*{opacity:1}
+:is(#list,#answers) button{outline:1px solid #b0b3b8}
+:is(#list,#answers) button:is(:focus,:hover){outline-width:4px}
+#detail,header,#list h2,#ask p,:is(#list,#answers) small{color:#fff}
+#hint,#desk button{border:2px solid #fff}
+#progress li{background:#7a7e85}
+#progress li.done{background:#fff}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}

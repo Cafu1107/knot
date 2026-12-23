@@ -43,7 +43,7 @@ Knot, Meta Ray-Ban Display gözlüğün 600×600 ekranı için küçük bir web 
 | Çimdik: durdur | Enter | Dokun |
 | Geri: tüm düğümler | Esc | "Tüm düğümler" |
 
-**Eller serbest** adımları sesli okur ve üç turdan sonra kendisi ilerler. **Ağır çekim** her hareketi %60 hızda oynatır. Bitirdiğin derslere tik konur ve liste bunları sayar. Hepsi yalnızca senin cihazında saklanır.
+**Eller serbest** adımları sesli okur ve üç turdan sonra kendisi ilerler. **Ağır çekim** her hareketi %60 hızda oynatır. Bitirdiğin derslere tik konur ve liste bunları sayar; birkaç gün sonra listenin başında birini hâlâ hatırlayıp hatırlamadığın sorulur. Hepsi yalnızca senin cihazında saklanır.
 
 **Türkçe ve İngilizce.** Cihaz dili Türkçeyse Knot Türkçe açılır. Listenin son satırı dili değiştirir.
 

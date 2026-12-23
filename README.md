@@ -47,7 +47,7 @@ The rope knots are for everyday jobs such as parcels, tents and washing lines. *
 
 **English and Turkish.** Knot opens in Turkish when the device language is Turkish. The last row of the list switches the language.
 
-**Hands-free** (in the list) reads each step aloud and moves on after three loops. **Slow motion** plays every move at 60% speed. Finished lessons get a tick and the list counts them. All of this is kept only on your device.
+**Hands-free** (in the list) reads each step aloud and moves on after three loops. **Slow motion** plays every move at 60% speed. Finished lessons get a tick and the list counts them; after a few days the top of the list asks if you still know one. All of this is kept only on your device.
 
 ## Run it
 
