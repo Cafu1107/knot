@@ -24,9 +24,13 @@ Knot, Meta Ray-Ban Display gözlüğün 600×600 ekranı için küçük bir web 
 | Yarım Windsor | Camadan bağı |
 | Windsor | İki yarım kroç |
 | Pratt (Shelby) | Gergi bağı |
-| Oriental | Kazık bağı |
-| Papyon | Iskota bağı |
+| Kelvin | Kazık bağı |
+| Oriental | Iskota bağı |
+| Papyon | Balıkçı düğümü |
 | | Sekiz düğümü |
+| | Yanlış camadan (sık yapılan hata, camadan bağının yanında) |
+
+**Hangi düğüm?** (listenin başında) yakanı ve kravatını ya da ipin ne işe yarayacağını sorar, bir iki ders önerir. **Boyun** ayarını seçersen kravat dersleri geniş ucun ne kadar aşağıdan başlayacağını söyler. Ortalama vücut oranlarından hesaplanır, başlangıç noktası olarak gör.
 
 İp düğümleri paket, çadır ve çamaşır ipi gibi günlük işler için. **Knot'u tırmanma, kurtarma ya da yük kaldırma düğümlerini öğrenmek için kullanma.**
 

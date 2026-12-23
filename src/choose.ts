@@ -12,7 +12,7 @@ export const options: Record<Question, Answer[]> = {
 
 /** A thin tie needs a bigger knot to fill the same collar, a thick one a smaller knot. */
 const ties: Record<string, string[]> = {
-  'narrow thin': ['four-in-hand', 'pratt'],
+  'narrow thin': ['kelvin', 'four-in-hand'],
   'narrow thick': ['oriental', 'four-in-hand'],
   'classic thin': ['half-windsor', 'pratt'],
   'classic thick': ['four-in-hand', 'pratt'],
@@ -22,7 +22,7 @@ const ties: Record<string, string[]> = {
 const jobs: Record<string, string[]> = {
   pole: ['two-half-hitches', 'clove-hitch'],
   tent: ['taut-line'],
-  join: ['sheet-bend'],
+  join: ['sheet-bend', 'fishermans'],
   loop: ['bowline'],
   parcel: ['square-knot'],
   stop: ['figure-eight'],

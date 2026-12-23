@@ -199,7 +199,8 @@ export const windsor = tie('windsor', 'Windsor', 'Wide and formal', full())
 
 /** The Pratt is tied inside out: every normal turned round shows the seam side. */
 const inv = (p: Point[]): Point[] => p.map(([x, y, z, nx, ny, nz, q]) => [x, y, z, -nx, -ny, -nz, q])
-function pratt(): Move[] {
+/** What the inside-out knots share: the crossing under the narrow end, and the parts of the tight knot it leaves. */
+function insideOut() {
   const neck = inv(neckR)
   const startOut = W([...neck, pt(0.62, 0.7, 0.05, B), pt(0.56, -0.5, 0.1, B), pt(0.56, -2.4, 0.1, B)])
   const under = [...neck, pt(0.42, 0.78, -0.14, B), pt(0, 0.24, -0.24, B), pt(-0.24, -0.04, -0.24, B, 0.9)]
@@ -209,50 +210,75 @@ function pratt(): Move[] {
   const n0 = narrowOut([pt(-0.62, 0.7, 0, F), pt(-0.56, -0.5, 0, F), pt(-0.56, -2, 0, F)])
   const n1 = narrowOut([pt(-0.36, 0.72, 0, F), pt(-0.03, 0.05, 0, F, 0.9), pt(0.04, -0.9, 0, F), pt(0.04, -2, 0, F)])
   const nTight = N(inv([...neckL.slice(0, 2), pt(-0.78, 1.72, -0.08, [-0.5, 0.2, 1]), pt(-0.32, 0.38 + y, 0, F, 0.85), pt(0, 0.02 + y, 0, F, 0.7), pt(0.02, -0.8 + y, 0, F), pt(0.02, -2, 0, F)]))
+  return {
+    under, underEnd,
+    tightUnder: [
+      ...inv([...neckR.slice(0, 2), pt(0.78, 1.72, -0.08, [0.5, 0.2, 1])]),
+      pt(0.4, 0.44 + y, -0.1, B, 0.85), pt(0, 0.16 + y, -0.2, B, 0.85), pt(-0.2, 0.04 + y, -0.2, B, 0.8),
+    ],
+    opening: (detail: string, cm?: number): Move[] => [
+      { title: 'Wide end on your right, inside out', detail, hang: cm, wide: still(startOut), narrow: still(n0), camera: [23, -3.4], guide: 0, seconds: 1 },
+      { title: 'Cross under the narrow end', detail: 'Wide end goes to your left', wide: [startOut, underMid, W(underEnd)], narrow: [n0, n1], camera: [16, -1.5], guide: 92, seconds: 1.8 },
+    ],
+    step: (title: string, detail: string, wide: Pose[], camera: [number, number], seconds: number, guide: Move['guide'] = 0): Move => ({ title, detail, wide, camera, seconds, guide, narrow: still(n1) }),
+    closing: (wide: Pose[]): Move => ({ ...tighten(wide), narrow: [n1, nTight] }),
+  }
+}
+
+function pratt(): Move[] {
+  const { under, underEnd, tightUnder, opening, step, closing } = insideOut()
   const i = into(underEnd, under, 1, 0.48, 0.95)
   const intoEnd = [...i.fixed, pt(0.95, -0.7, -0.26, B), pt(1.4, -1.6, -0.15, B), pt(1.85, -2.6, -0.05, B)]
   const a = across(intoEnd, i.fixed, 1, 0.82)
   const u = up(a.hanging, a.fixed, 1, 1.12, 0.82, 1.3)
-  const tightNeck = inv([...neckR.slice(0, 2), pt(0.78, 1.72, -0.08, [0.5, 0.2, 1])])
-  const tightUnder = [pt(0.4, 0.44 + y, -0.1, B, 0.85), pt(0, 0.16 + y, -0.2, B, 0.85), pt(-0.2, 0.04 + y, -0.2, B, 0.8)]
-  const f = finish(u.hanging, u.fixed, 1, 1.12, 0.82, [...tightNeck, ...tightUnder, ...tightInto(1), ...tightBand(1)])
-  const step = (title: string, detail: string, wide: Pose[], camera: [number, number], seconds: number, guide: Move['guide'] = 0): Move => ({ title, detail, wide, camera, seconds, guide, narrow: still(n1) })
+  const f = finish(u.hanging, u.fixed, 1, 1.12, 0.82, [...tightUnder, ...tightInto(1), ...tightBand(1)])
   return [
-    { title: 'Wide end on your right, inside out', detail: 'Seam side out, like in a mirror. Hang it {cm} cm ({in} in) lower.', hang: 30, wide: still(startOut), narrow: still(n0), camera: [23, -3.4], guide: 0, seconds: 1 },
-    { title: 'Cross under the narrow end', detail: 'Wide end goes to your left', wide: [startOut, underMid, W(underEnd)], narrow: [n0, n1], camera: [16, -1.5], guide: 92, seconds: 1.8 },
+    ...opening('Seam side out, like in a mirror. Hang it {cm} cm ({in} in) lower.', 30),
     step('Up and into the neck loop', 'Over the front, down behind, out to your right', i.poses, [15, -0.3], 4.2),
     step('Across the front', 'Over the knot, to your left', a.poses, [14.5, -1.15], 2.6),
     step('Up through the neck loop', 'From behind, push the tip up and out', u.poses, [14, -0.8], 4.2, UP),
     step('Down behind the front band', 'Tuck the tip through and pull it down', f.down, [14.5, -0.3], 4, DOWN),
-    { ...tighten(f.tight), narrow: [n1, nTight] },
+    closing(f.tight),
   ]
 }
 export const prattKnot = tie('pratt', 'Pratt', 'Neat and medium, also called the Shelby', pratt())
 
 /** The Oriental (small knot, Lo Ri Co T): the Pratt's start, then straight across and through. */
 function oriental(): Move[] {
-  const neck = inv(neckR)
-  const startOut = W([...neck, pt(0.62, 0.7, 0.05, B), pt(0.56, -0.5, 0.1, B), pt(0.56, -2.4, 0.1, B)])
-  const under = [...neck, pt(0.42, 0.78, -0.14, B), pt(0, 0.24, -0.24, B), pt(-0.24, -0.04, -0.24, B, 0.9)]
-  const underEnd = [...under, ...hang(1, 0.06, -0.22, B)]
-  const underMid = W([...neck, pt(0.5, 0.75, -0.2, B), pt(0.2, -0.3, -0.55, B), pt(-0.1, -2.4, -0.75, B)])
-  const narrowOut = (p: Point[]) => N(inv([...neckL, ...p]))
-  const n0 = narrowOut([pt(-0.62, 0.7, 0, F), pt(-0.56, -0.5, 0, F), pt(-0.56, -2, 0, F)])
-  const n1 = narrowOut([pt(-0.36, 0.72, 0, F), pt(-0.03, 0.05, 0, F, 0.9), pt(0.04, -0.9, 0, F), pt(0.04, -2, 0, F)])
-  const nTight = N(inv([...neckL.slice(0, 2), pt(-0.78, 1.72, -0.08, [-0.5, 0.2, 1]), pt(-0.32, 0.38 + y, 0, F, 0.85), pt(0, 0.02 + y, 0, F, 0.7), pt(0.02, -0.8 + y, 0, F), pt(0.02, -2, 0, F)]))
+  const { under, underEnd, tightUnder, opening, step, closing } = insideOut()
   const a = across(underEnd, under, -1, 0.5)
   const u = up(a.hanging, a.fixed, -1, 1.0, 0.5, 1.3)
-  const tightNeck = inv([...neckR.slice(0, 2), pt(0.78, 1.72, -0.08, [0.5, 0.2, 1])])
-  const tightUnder = [pt(0.4, 0.44 + y, -0.1, B, 0.85), pt(0, 0.16 + y, -0.2, B, 0.85), pt(-0.2, 0.04 + y, -0.2, B, 0.8)]
-  const f = finish(u.hanging, u.fixed, -1, 1.0, 0.5, [...tightNeck, ...tightUnder, ...tightBand(-1)])
-  const step = (title: string, detail: string, wide: Pose[], camera: [number, number], seconds: number, guide: Move['guide'] = 0): Move => ({ title, detail, wide, camera, seconds, guide, narrow: still(n1) })
+  const f = finish(u.hanging, u.fixed, -1, 1.0, 0.5, [...tightUnder, ...tightBand(-1)])
   return [
-    { title: 'Wide end on your right, inside out', detail: 'Seam side out, like in a mirror. Wide end well below the narrow one.', wide: still(startOut), narrow: still(n0), camera: [23, -3.4], guide: 0, seconds: 1 },
-    { title: 'Cross under the narrow end', detail: 'Wide end goes to your left', wide: [startOut, underMid, W(underEnd)], narrow: [n0, n1], camera: [16, -1.5], guide: 92, seconds: 1.8 },
+    ...opening('Seam side out, like in a mirror. Wide end well below the narrow one.'),
     step('Across the front', 'Over the narrow end, to your right', a.poses, [14.5, -1.15], 2.6),
     step('Up through the neck loop', 'From behind, push the tip up and out', u.poses, [14, -0.8], 4.2, UP),
     step('Down behind the front band', 'Tuck the tip through and pull it down', f.down, [14.5, -0.3], 4, DOWN),
-    { ...tighten(f.tight), narrow: [n1, nTight] },
+    closing(f.tight),
   ]
 }
 export const orientalKnot = tie('oriental', 'Oriental', 'The smallest, for thick ties', oriental())
+
+/** The Kelvin (Lo Ri Lo Ri Co T): the Oriental with one more turn round the narrow end. */
+function kelvin(): Move[] {
+  const { under, underEnd, tightUnder, opening, step, closing } = insideOut()
+  const a1 = across(underEnd, under, -1, 0.42)
+  const b = behind(a1.hanging, a1.fixed.slice(0, -1), -1, 0.4)
+  const a2 = across([...b.fixed, ...hang(1, 0.06, -0.2, B)], b.fixed, -1, 0.72)
+  const u = up(a2.hanging, a2.fixed, -1, 1.1, 0.72, 1.3)
+  const turn = flip([
+    pt(0.4, 0.04 + y, 0.02, R, 0.8), pt(0.24, 0.04 + y, 0.28, F, 0.85), pt(0, 0.03 + y, 0.34, F, 0.9), pt(-0.26, 0.04 + y, 0.26, F, 0.85),
+    pt(-0.4, 0.04 + y, 0.02, L, 0.75), pt(0, 0 + y, -0.24, B, 0.7),
+  ], -1)
+  const f = finish(u.hanging, u.fixed, -1, 1.1, 0.72, [...tightUnder, ...turn, ...tightBand(-1)])
+  return [
+    ...opening('Seam side out, like in a mirror. Hang it {cm} cm ({in} in) lower.', 33),
+    step('Across the front', 'Over the narrow end, to your right', a1.poses, [14.5, -1.15], 2.6),
+    step('Wrap behind', 'Under the narrow end, back to your left', b.poses, [14.5, -1.15], 2.4),
+    step('Across the front again', 'Over the first turn, to your right', a2.poses, [14.5, -1.15], 2.6),
+    step('Up through the neck loop', 'From behind, push the tip up and out', u.poses, [14, -0.8], 4.2, UP),
+    step('Down behind the front band', 'Tuck the tip through and pull it down', f.down, [14.5, -0.3], 4, DOWN),
+    closing(f.tight),
+  ]
+}
+export const kelvinKnot = tie('kelvin', 'Kelvin', 'A fuller four-in-hand, for thin ties', kelvin())

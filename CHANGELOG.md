@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Three new lessons: the Kelvin tie knot, the fisherman's knot, and the granny knot, which shows the common mistake in a square knot.
+- The rope check also computes each knot's determinant, which proves that the drawn rope really is that knot.
 - "Which knot?": two or three questions about the collar and the tie, or about the job of the rope, then one or two lessons to try.
 - Your height: the lessons say how low the wide end should hang for someone of your height (155 to 200 cm).
 - The offline cache is renewed with every build, so a new privacy text, icon or manifest reaches devices that already have the app.

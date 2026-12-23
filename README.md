@@ -26,9 +26,13 @@ Knot is a small web app for the 600×600 display of Meta Ray-Ban Display glasses
 | Half Windsor | Square knot |
 | Windsor | Two half hitches |
 | Pratt (Shelby) | Taut-line hitch |
-| Oriental | Clove hitch |
-| Bow tie | Sheet bend |
+| Kelvin | Clove hitch |
+| Oriental | Sheet bend |
+| Bow tie | Fisherman's knot |
 | | Figure-eight |
+| | Granny knot (the common mistake, next to the square knot) |
+
+**Which knot?** (first in the list) asks about your collar and tie, or what the rope has to do, and suggests one or two lessons. Set **Your height** and the tie lessons say how low the wide end should start. It is worked out from average body proportions, so treat it as a starting point.
 
 The rope knots are for everyday jobs such as parcels, tents and washing lines. **Do not use Knot to learn climbing, rescue or lifting knots.**
 

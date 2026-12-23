@@ -65,6 +65,14 @@ const turkish: Record<string, Lesson> = {
     ['Önden geç', 'Dar ucun üstünden, sağına'],
     ...tighten,
   ]],
+  kelvin: ['Kelvin', 'Basit düğümün dolgunu, ince kravatlar için', [
+    ['Geniş uç sağında, ters', 'Dikiş dışarıda, ayna gibi. {cm} cm daha aşağı sarksın.'],
+    ['Dar ucun altından geç', 'Geniş uç soluna gider'],
+    ['Önden geç', 'Dar ucun üstünden, sağına'],
+    ['Arkadan dolan', 'Dar ucun altından, yine soluna'],
+    ['Bir daha önden geç', 'İlk turun üstünden, sağına'],
+    ...tighten,
+  ]],
   'four-in-hand': ['Basit düğüm', 'Her gün için kravat düğümü', [
     ...begin,
     ['Arkadan dolan', 'Dar ucun altından, yine sağına'],
@@ -113,6 +121,18 @@ const turkish: Record<string, Lesson> = {
     ['Sol, sağın üstünden', 'Sonra altından, yukarı'],
     ['Sağ, solun üstünden', 'Aynısı, tersinden'],
     ['Sık', 'Yan yana iki düz halka'],
+  ]],
+  granny: ['Yanlış camadan', 'Sık yapılan hata: gevşer ya da sıkışır', [
+    ['Sol, sağın üstünden', 'Sonra altından, yukarı. Buraya kadar doğru'],
+    ['Yine sol, sağın üstünden', 'Hata burada: ikincisi ters olmalıydı'],
+    ['Sık ve bak', 'Uçlar ipin yanında değil, çapraz durur'],
+  ]],
+  fishermans: ['Balıkçı düğümü', 'İki ince ipi uç uca ekler', [
+    ['Turuncuyu etrafına dola', 'İki ipin önünden, sonra arkasından'],
+    ['Kendi halkasından geçir', 'Az önce attığın turun altından'],
+    ['Mavi ile aynısını yap', 'Turuncu ipin etrafına dola'],
+    ['Onu da halkasından geçir', 'Turuncunun aynısı, tersinden'],
+    ['Sık', 'İki uzun ipi çek, düğümler buluşsun'],
   ]],
   'two-half-hitches': ['İki yarım kroç', 'İpi bir direğe bağlar', [
     ['Direğin üstünden', 'Önden arkaya, sonra aşağı'],

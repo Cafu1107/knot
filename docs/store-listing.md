@@ -22,8 +22,8 @@ Learn to tie a tie, a bow tie or a rope knot while your hands are busy with it.
 Knot shows one move at a time as a short 3D loop on your display. Swipe for the next step, swipe up or down to turn the knot, and pinch to pause. In Hands-free mode the steps are read aloud and move on by themselves. Slow motion plays every move at 60% speed.
 
 Lessons:
-- Ties: four-in-hand, half Windsor, Windsor, Pratt, Oriental and the bow tie.
-- Rope knots for everyday jobs: bowline, square knot, two half hitches, taut-line hitch, clove hitch, sheet bend and figure-eight.
+- Ties: four-in-hand, half Windsor, Windsor, Pratt, Kelvin, Oriental and the bow tie.
+- Rope knots for everyday jobs: bowline, square knot, two half hitches, taut-line hitch, clove hitch, sheet bend, fisherman's knot and figure-eight, plus the granny knot as the mistake to avoid.
 
 Knot works offline after the first visit, in English and Turkish. It has no account, no ads and no tracking. Do not use it to learn knots for climbing, rescue or lifting.
 

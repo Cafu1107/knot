@@ -6,6 +6,8 @@
  * pinned: the order these layouts produce today. It was compared with each knot's definition by hand when the lesson
  *         was made, but not against a written reference order like `expect`. It catches an accidental change to a
  *         layout; the lesson itself still needs the real-rope test (see README).
+ * determinant: the knot determinant of each rope taken alone (1 = no knot, 3 = overhand, 5 = figure eight). It does not
+ *         depend on the drawing, so it proves that the rope really is that knot. Only for ropes whose ends lie outside.
  */
 export const R = 0.12
 export const BAR = 0.36
@@ -16,6 +18,7 @@ export const knots = {
     ropes: [[[0, -5, 0], [0, -2.6, 0], [0, -1.15, d], [0, -0.1, -d], [0.45, 0.75, d], [0.62, 1.45, 0], [0, 2.0, 0], [-0.62, 1.45, 0], [-0.5, 0.65, -d], [0, -0.1, d], [0.62, -0.72, 0], [0, -1.15, -d], [-0.68, -0.65, 0], [-0.5, 0.65, d], [0, 1.0, 0.1], [0.45, 0.75, -d], [1.2, 0.35, 0], [2.6, 0.2, 0]]],
     pull: [[[0, -1, 0], [1, 0.6, 0]]],
     expect: ['OUOUOUOU'],
+    determinant: [5],
   },
   bowline: {
     start: [4], stops: [[11], [17], [21], [27]],
@@ -32,6 +35,28 @@ export const knots = {
     ],
     pull: [[[-1, -0.4, 0], [-1, 0.4, 0]], [[1, -0.4, 0], [1, 0.4, 0]]],
     expect: ['OUOOUO', 'UOUUOU'],
+  },
+  // The square knot with its second half the wrong way round. Every crossing alternates; in the square knot they do not.
+  granny: {
+    start: [1, 1], stops: [[6, 6], [12, 12]],
+    ropes: [
+      [[-5, -2.2, 0], [-2.2, -0.95, 0], [-0.85, -0.32, d], [0, -0.45, -d], [0.62, -0.72, 0.05], [0.95, -0.3, d], [1.02, 0, 0], [0.95, 0.3, -d], [0.62, 0.72, -0.05], [0, 0.45, d], [-0.85, 0.32, -d], [-2, 0.85, 0], [-2.7, 1.2, 0]],
+      [[5, -2.2, 0], [2.2, -0.95, 0], [0.85, -0.32, -d], [0, -0.45, d], [-0.62, -0.72, -0.05], [-0.95, -0.3, -d], [-1.02, 0, 0], [-0.95, 0.3, d], [-0.62, 0.72, 0.05], [0, 0.45, -d], [0.85, 0.32, d], [2, 0.85, 0], [2.7, 1.2, 0]],
+    ],
+    steps: 900,
+    pull: [[[-1, 0, 0], [0, 0.03, 0]], [[1, 0, 0], [0, 0.03, 0]]],
+    expect: ['OUOUOU', 'UOUOUO'],
+  },
+  // Each line ties an overhand knot around the other; the second is the first turned half a turn.
+  fishermans: {
+    start: [3, 3], stops: [[3, 11], [3, 17], [11, 17], [17, 17]],
+    ropes: [
+      [[5, -0.25, 0], [2.5, -0.25, 0], [0.4, -0.25, 0], [-0.65, -0.25, 0], [-1.35, -0.3, 0], [-1.75, -0.65, 0.2], [-1.3, -0.7, 0.48], [-0.95, 0, 0.52], [-0.75, 0.6, 0.35], [-0.6, 0.8, 0], [-0.45, 0.3, -0.38], [-0.33, -0.3, -0.38], [-0.23, -0.75, -0.05], [-0.4, -0.55, 0.24], [-0.85, -0.05, 0.26], [-1.4, 0, 0.25], [-2.15, -0.05, 0.2], [-2.75, -0.1, 0.2]],
+      [[-5, 0.25, 0], [-2.5, 0.25, 0], [-0.4, 0.25, 0], [0.65, 0.25, 0], [1.35, 0.3, 0], [1.75, 0.65, 0.2], [1.3, 0.7, 0.48], [0.95, 0, 0.52], [0.75, -0.6, 0.35], [0.6, -0.8, 0], [0.45, -0.3, -0.38], [0.33, 0.3, -0.38], [0.23, 0.75, -0.05], [0.4, 0.55, 0.24], [0.85, 0.05, 0.26], [1.4, 0, 0.25], [2.15, 0.05, 0.2], [2.75, 0.1, 0.2]],
+    ],
+    steps: 2400,
+    pull: [[[1, 0, 0], [-0.1, 0, 0]], [[-1, 0, 0], [0.1, 0, 0]]],
+    determinant: [3, 3],
   },
   'sheet-bend': {
     start: [8, 1], stops: [[8, 4], [8, 9], [8, 14]],

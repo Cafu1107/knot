@@ -19,9 +19,9 @@ describe('which knot', () => {
       for (const id of p.ids) expect(ids.has(id), id).toBe(true)
     }
   })
-  test('every lesson is suggested somewhere', () => {
+  test('every lesson is suggested somewhere, except the one that shows a mistake', () => {
     const suggested = new Set(paths().flatMap((p) => p.ids))
-    expect([...ids].filter((id) => !suggested.has(id))).toEqual([])
+    expect([...ids].filter((id) => !suggested.has(id))).toEqual(['granny'])
   })
   test('every question and answer has words in both languages', () => {
     for (const w of [allWords.en, allWords.tr]) for (const q of Object.keys(options) as (keyof typeof options)[]) {

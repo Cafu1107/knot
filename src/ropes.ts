@@ -4,6 +4,8 @@ import { baked, FRAMES, POINTS } from './rope-data'
 
 type Text = [title: string, detail: string]
 const BLUE: [number, number] = [2, 2], ORANGE: [number, number] = [-1, -1]
+/** Both ends move at once here, and the arrow follows the orange one, the first. */
+const PARCEL = new Set(['square-knot', 'granny'])
 
 function rope(id: string, name: string, use: string, camera: [number, number], texts: Text[]): Guide {
   const b = baked[id]
@@ -32,7 +34,7 @@ function rope(id: string, name: string, use: string, camera: [number, number], t
     ropes: ends.map((end, r) => ({
       points: curve(r, frame, 0, end, 220),
       length: b.lengths[r] * end,
-      tint: b.ropes > 1 ? (r === (id === 'square-knot' ? 1 : 0) ? BLUE : ORANGE) : [b.stops[0][0] / end - 0.01, b.stops[0][0] / end + 0.01],
+      tint: b.ropes > 1 ? (r === (PARCEL.has(id) ? 1 : 0) ? BLUE : ORANGE) : [b.stops[0][0] / end - 0.01, b.stops[0][0] / end + 0.01],
     })),
   })
   const last = b.stops.length - 1
@@ -41,7 +43,8 @@ function rope(id: string, name: string, use: string, camera: [number, number], t
         title, detail, camera, seconds: 2.4,
         scene(t) {
           const ends = b.stops[i].map((a, r) => a + (b.stops[i + 1][r] - a) * t)
-          const lead = ends.findIndex((_, r) => b.stops[i + 1][r] > b.stops[i][r] && (b.ropes === 1 || r === (id === 'square-knot' ? 0 : 1)))
+          const moving = ends.flatMap((_, r) => b.stops[i + 1][r] > b.stops[i][r] ? [r] : [])
+          const lead = moving.length > 1 ? 0 : moving[0]
           const to = b.stops[i + 1][lead], out = scene(0, ends)
           if (to - ends[lead] > 0.03) out.arrow = curve(lead, 0, ends[lead] + 0.012, to - 0.012, 40)
           return out
@@ -63,6 +66,18 @@ export const ropes: Guide[] = [
     ['Left over right', 'Then under, and up'],
     ['Right over left', 'The same again, mirrored'],
     ['Pull tight', 'Two flat loops, side by side'],
+  ]),
+  rope('granny', 'Granny knot', 'The common mistake: it slips or jams', [13, 0], [
+    ['Left over right', 'Then under, and up. Right so far'],
+    ['Left over right again', 'The mistake: this one should be mirrored'],
+    ['Pull, and look', 'The ends stick out across the rope'],
+  ]),
+  rope('fishermans', "Fisherman's knot", 'Joins two thin lines end to end', [13, 0], [
+    ['Wrap the orange around', 'In front of both lines, then behind'],
+    ['Through its own loop', 'Under the turn you just made'],
+    ['Same with the blue', 'Wrap it around the orange line'],
+    ['Through its own loop', 'Like the orange one, mirrored'],
+    ['Pull tight', 'Pull both long lines until the knots meet'],
   ]),
   rope('two-half-hitches', 'Two half hitches', 'Hangs a line on a pole', [14, -0.9], [
     ['Over the pole', 'Front to back, then down'],
