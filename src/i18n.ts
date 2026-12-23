@@ -1,6 +1,10 @@
+import type { Answer, Question } from './choose'
 import type { Guide } from './guide'
 
 export type Lang = 'en' | 'tr'
+
+type Questions = Record<Question, string>
+type Answers = Record<Answer, [label: string, detail: string]>
 
 const en = {
   ties: 'Ties', ropes: 'Rope knots', hands: 'Hands-free', handsOn: 'On. Reads each step and moves on', handsOff: 'Off. You change the steps',
@@ -10,6 +14,17 @@ const en = {
   other: 'Türkçe', otherDetail: 'Dili değiştir', voice: 'en-US',
   slow: 'Slow motion', slowOn: 'On. Every move at 60% speed', slowOff: 'Off. Normal speed',
   count: (n: number, t: number) => `${n} of ${t} learned`,
+  which: 'Which knot?', whichDetail: 'A few questions, then a suggestion', suggested: 'Try this one', suggestedMany: 'Try one of these', restart: 'Start again',
+  height: 'Your height', heightOff: 'Not set. Sets how low the tie starts', heightOn: (cm: number, inches: number) => `${cm} cm (${Math.floor(inches / 12)} ft ${inches % 12} in)`,
+  tall: 'At your height a Windsor can end up short. The second one uses less of the tie.',
+  questions: { kind: 'What are you tying?', collar: 'Which collar?', cloth: 'How thick is the tie?', job: 'What should it do?' } as Questions,
+  answers: {
+    tie: ['A necktie', 'Three questions in all'], rope: ['A rope', 'Two questions in all'], bow: ['A bow tie', 'One you tie yourself'],
+    narrow: ['Narrow', 'The points sit close together'], classic: ['Classic', 'Most shirts'], wide: ['Wide', 'The points lean outwards'],
+    thin: ['Thin', 'Silk, light fabric'], thick: ['Thick', 'Wool, knitted, lined'],
+    pole: ['Tie to a pole', 'A line, a rail, a post'], tent: ['Tighten a line', 'Tent or tarp, adjustable'], join: ['Join two ropes', 'Same or different thickness'],
+    loop: ['Make a loop', 'One that keeps its size'], parcel: ['Close a parcel', 'The two ends of one string'], stop: ['Stop the end', 'So it cannot slip through a hole'],
+  } as Answers,
 }
 type Words = typeof en
 const tr: Words = {
@@ -20,6 +35,17 @@ const tr: Words = {
   other: 'English', otherDetail: 'Change the language', voice: 'tr-TR',
   slow: 'Ağır çekim', slowOn: 'Açık. Her hareket %60 hızda', slowOff: 'Kapalı. Normal hız',
   count: (n, t) => `${n}/${t} öğrenildi`,
+  which: 'Hangi düğüm?', whichDetail: 'Birkaç soru, sonra bir öneri', suggested: 'Bunu dene', suggestedMany: 'Bunlardan birini dene', restart: 'Baştan başla',
+  height: 'Boyun', heightOff: 'Seçilmedi. Kravatın ne kadar aşağıdan başlayacağını ayarlar', heightOn: (cm) => `${cm} cm`,
+  tall: 'Senin boyunda Windsor kısa kalabilir. İkincisi kravatın daha azını kullanır.',
+  questions: { kind: 'Ne bağlayacaksın?', collar: 'Yakan nasıl?', cloth: 'Kravat ne kadar kalın?', job: 'Ne işe yarasın?' },
+  answers: {
+    tie: ['Kravat', 'Toplam üç soru'], rope: ['İp', 'Toplam iki soru'], bow: ['Papyon', 'Elle bağlanan'],
+    narrow: ['Dar', 'Yaka uçları birbirine yakın'], classic: ['Klasik', 'Çoğu gömlek'], wide: ['Geniş', 'Yaka uçları dışa açık'],
+    thin: ['İnce', 'İpek, hafif kumaş'], thick: ['Kalın', 'Yün, örgü, astarlı'],
+    pole: ['Direğe bağlasın', 'Direk, korkuluk, kazık'], tent: ['İpi gersin', 'Çadır ya da branda, ayarlanır'], join: ['İki ipi birleştirsin', 'Aynı ya da farklı kalınlıkta'],
+    loop: ['Halka olsun', 'Boyu değişmeyen bir halka'], parcel: ['Paket kapatsın', 'Aynı ipin iki ucu'], stop: ['Ucu tutsun', 'Delikten kayıp çıkmasın'],
+  },
 }
 
 type Lesson = [name: string, use: string, steps: [title: string, detail: string][]]
@@ -28,8 +54,8 @@ const tighten: [string, string][] = [
   ['Ön bandın arkasından aşağı', 'Ucu içinden geçir, aşağı çek'],
   ['Sık', 'Dar ucu tut, düğümü yukarı kaydır'],
 ]
-const begin = (cm: number): [string, string][] => [
-  ['Geniş uç sağında', `Ayna gibi. ${cm} cm daha aşağı sarksın.`],
+const begin: [string, string][] = [
+  ['Geniş uç sağında', 'Ayna gibi. {cm} cm daha aşağı sarksın.'],
   ['Dar ucun üstünden geç', 'Geniş uç soluna gider'],
 ]
 const turkish: Record<string, Lesson> = {
@@ -40,27 +66,27 @@ const turkish: Record<string, Lesson> = {
     ...tighten,
   ]],
   'four-in-hand': ['Basit düğüm', 'Her gün için kravat düğümü', [
-    ...begin(30),
+    ...begin,
     ['Arkadan dolan', 'Dar ucun altından, yine sağına'],
     ['Önden geç', 'Düğümün üstünden, yine soluna'],
     ...tighten,
   ]],
   pratt: ['Pratt', 'Düzgün ve orta boy, Shelby de denir', [
-    ['Geniş uç sağında, ters', 'Dikiş dışarıda, ayna gibi. 30 cm daha aşağı sarksın.'],
+    ['Geniş uç sağında, ters', 'Dikiş dışarıda, ayna gibi. {cm} cm daha aşağı sarksın.'],
     ['Dar ucun altından geç', 'Geniş uç soluna gider'],
     ['Yukarı ve boyun halkasına', 'Önden, arkadan aşağı, sağına çıkar'],
     ['Önden geç', 'Düğümün üstünden, soluna'],
     ...tighten,
   ]],
   'half-windsor': ['Yarım Windsor', 'Daha dolgun, çoğu yakaya uyar', [
-    ...begin(35),
+    ...begin,
     ['Arkadan dolan', 'Dar ucun altından, yine sağına'],
     ['Yukarı ve boyun halkasına', 'Önden, arkadan aşağı, soluna çıkar'],
     ['Önden geç', 'Düğümün üstünden, sağına'],
     ...tighten,
   ]],
   windsor: ['Windsor', 'Geniş ve resmi', [
-    ...begin(40),
+    ...begin,
     ['Boyun halkasından yukarı', 'Arkadan, sonra önüne düşsün'],
     ['Sağa, sonra arkaya', 'Sağında aşağı, arkadan, soluna çıkar'],
     ['Yukarı ve boyun halkasına', 'Önden, arkadan aşağı, sağına çıkar'],

@@ -137,7 +137,7 @@ const tightBand = (s: Side) => flip([
   pt(-0.24, 0.08 + y, -0.24, B, 0.55), pt(-0.12, 0.12 + y, -0.28, B, 0.55), pt(0, 0.2 + y, -0.28, B, 0.55), pt(0, 0.32 + y, -0.22, B, 0.55),
 ], s)
 
-const begin = (detail: string): Move => ({ title: 'Wide end on your right', detail, wide: still(start), narrow: still(narrow0), camera: [23, -3.4], guide: 0, seconds: 1 })
+const begin = (hang: number): Move => ({ title: 'Wide end on your right', detail: 'Like in a mirror. Hang it {cm} cm ({in} in) lower.', hang, wide: still(start), narrow: still(narrow0), camera: [23, -3.4], guide: 0, seconds: 1 })
 const cross: Move = { title: 'Cross over the narrow end', detail: 'Wide end goes to your left', wide: crossOver, narrow: [narrow0, narrow1], camera: [16, -1.5], guide: 92, seconds: 1.8 }
 const move = (title: string, detail: string, wide: Pose[], camera: [number, number], seconds: number, guide: Move['guide'] = 0): Move => ({ title, detail, wide, camera, seconds, guide, narrow: still(narrow1) })
 const UP: Move['guide'] = [[0, -0.2, -0.5], [0, 0.6, -0.4], [0, 1.85, 0]]
@@ -154,7 +154,7 @@ function half(): Move[] {
   const u = up(a.hanging, a.fixed, -1, 1.12, 0.82, 1.3)
   const f = finish(u.hanging, u.fixed, -1, 1.12, 0.82, [...tightStart, ...tightEdge(1), ...tightInto(-1), ...tightBand(-1)])
   return [
-    begin('Like in a mirror. Hang it 35 cm (14 in) lower.'), cross,
+    begin(35), cross,
     move('Wrap behind', 'Under the narrow end, back to your right', b.poses, [14.5, -1.15], 2.4),
     move('Up and into the neck loop', 'Over the front, down behind, out to your left', i.poses, [15, -0.3], 4.2),
     move('Across the front', 'Over the knot, to your right', a.poses, [14.5, -1.15], 2.6),
@@ -183,7 +183,7 @@ function full(): Move[] {
   ]
   const f = finish(u.hanging, u.fixed, 1, 1.26, 0.92, [...tightStart, ...tightUp, ...tightInto(1), ...tightBand(1)])
   return [
-    begin('Like in a mirror. Hang it 40 cm (16 in) lower.'), cross,
+    begin(40), cross,
     move('Up through the neck loop', 'From behind, then let it fall in front', u1.poses, [15, -0.8], 4.2, UP),
     move('Right, then behind', 'Down on your right, behind, out to your left', down, [15, -1.1], 3.6),
     move('Up and into the neck loop', 'Over the front, down behind, out to your right', i.poses, [15, -0.3], 4.2),
@@ -218,7 +218,7 @@ function pratt(): Move[] {
   const f = finish(u.hanging, u.fixed, 1, 1.12, 0.82, [...tightNeck, ...tightUnder, ...tightInto(1), ...tightBand(1)])
   const step = (title: string, detail: string, wide: Pose[], camera: [number, number], seconds: number, guide: Move['guide'] = 0): Move => ({ title, detail, wide, camera, seconds, guide, narrow: still(n1) })
   return [
-    { title: 'Wide end on your right, inside out', detail: 'Seam side out, like in a mirror. Hang it 30 cm (12 in) lower.', wide: still(startOut), narrow: still(n0), camera: [23, -3.4], guide: 0, seconds: 1 },
+    { title: 'Wide end on your right, inside out', detail: 'Seam side out, like in a mirror. Hang it {cm} cm ({in} in) lower.', hang: 30, wide: still(startOut), narrow: still(n0), camera: [23, -3.4], guide: 0, seconds: 1 },
     { title: 'Cross under the narrow end', detail: 'Wide end goes to your left', wide: [startOut, underMid, W(underEnd)], narrow: [n0, n1], camera: [16, -1.5], guide: 92, seconds: 1.8 },
     step('Up and into the neck loop', 'Over the front, down behind, out to your right', i.poses, [15, -0.3], 4.2),
     step('Across the front', 'Over the knot, to your left', a.poses, [14.5, -1.15], 2.6),

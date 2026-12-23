@@ -1,6 +1,8 @@
+import { choose, options, type Answer } from './choose'
 import { draw } from './draw'
 import { guides } from './guides'
 import type { Guide } from './guide'
+import { fill, HEIGHTS, nextHeight, TALL } from './height'
 import { lang, missing, setLang, words, type Lang } from './i18n'
 import { Renderer } from './render'
 
@@ -27,6 +29,7 @@ const write = (key: string, value: string) => { try { localStorage.setItem('knot
 let handsFree = read('handsfree') === '1'
 let slow = read('slow') === '1'
 const SLOW = 0.6
+let height: number | null = HEIGHTS.find((h) => String(h) === read('height')) ?? null
 const saved = read('lang')
 setLang(saved === 'tr' || saved === 'en' ? saved : (navigator.languages?.[0] ?? navigator.language ?? '').toLowerCase().startsWith('tr') ? 'tr' : 'en', guides)
 if (import.meta.env.DEV && missing(guides).length) console.error('Turkish text missing for', missing(guides))
@@ -47,11 +50,11 @@ function say(text: string): void {
 }
 
 const list = $('list')
+const row = (attrs: string, art: string) => `<button ${attrs}>${art}<span><b></b><small></small></span><svg viewBox="0 0 24 24" role="img"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>`
 function buildList(): void {
-  const row = (attrs: string, art: string) => `<button ${attrs}>${art}<span><b></b><small></small></span><svg viewBox="0 0 24 24" role="img"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>`
-  let html = row('id="hands"', '<i class="switch"></i>') + row('id="slow"', '<i class="switch"></i>'), group = ''
+  let html = row('id="which"', '<i class="tag" aria-hidden="true">?</i>') + row('id="hands"', '<i class="switch"></i>') + row('id="slow"', '<i class="switch"></i>'), group = ''
   for (const g of guides) {
-    if (g.group !== group) html += `<h2 data-group="${group = g.group}"></h2>`
+    if (g.group !== group) html += `<h2 data-group="${group = g.group}"></h2>` + (group === 'Ties' ? row('id="height"', '<i class="tag" aria-hidden="true">cm</i>') : '')
     html += row(`data-id="${g.id}"`, `<canvas width="144" height="144"></canvas>`)
   }
   html += row('id="lang"', '<i class="tag" aria-hidden="true"></i>')
@@ -59,6 +62,8 @@ function buildList(): void {
   list.addEventListener('click', (e) => {
     const b = (e.target as Element).closest('button')
     if (b?.dataset.id) location.hash = b.dataset.id
+    else if (b?.id === 'which') location.hash = 'which'
+    else if (b?.id === 'height') setHeight(1)
     else if (b?.id === 'hands') { handsFree = !handsFree; write('handsfree', handsFree ? '1' : '0'); showHands(); say(words.handsSaid) }
     else if (b?.id === 'slow') { slow = !slow; write('slow', slow ? '1' : '0'); showHands() }
     else if (b?.id === 'lang') { const to: Lang = lang === 'tr' ? 'en' : 'tr'; write('lang', to); setLang(to, guides); label() }
@@ -81,6 +86,9 @@ function label(): void {
   l.querySelector('b')!.textContent = words.other
   l.querySelector('i')!.textContent = lang === 'tr' ? 'EN' : 'TR'
   l.querySelector('small')!.textContent = words.otherDetail
+  $('which').querySelector('b')!.textContent = words.which
+  $('which').querySelector('small')!.textContent = words.whichDetail
+  $('height').querySelector('b')!.textContent = words.height
   $('hands').querySelector('b')!.textContent = words.hands
   $('slow').querySelector('b')!.textContent = words.slow
   $('all').textContent = words.all
@@ -101,6 +109,52 @@ function showHands(): void {
   b.querySelector('small')!.textContent = handsFree ? words.handsOn : words.handsOff
   s.setAttribute('aria-pressed', String(slow))
   s.querySelector('small')!.textContent = slow ? words.slowOn : words.slowOff
+  $('height').querySelector('small')!.textContent = height ? words.heightOn(height, Math.round(height / 2.54)) : words.heightOff
+}
+function setHeight(by: 1 | -1): void {
+  height = nextHeight(height, by)
+  write('height', height ? String(height) : '')
+  showHands()
+}
+
+/** "Which knot?": the answers so far decide what is on screen. */
+let answers: Answer[] = []
+let asking = false
+const picks = $('answers')
+function ask(): void {
+  const next = choose(answers)
+  const many = Array.isArray(next)
+  $('question').textContent = many ? (next.length > 1 ? words.suggestedMany : words.suggested) : words.questions[next]
+  picks.classList.toggle('many', !many && options[next].length > 4)
+  picks.innerHTML = many
+    ? next.map((id) => row(`data-id="${id}"`, '<canvas width="144" height="144"></canvas>')).join('') + (next[0] === 'windsor' && (height ?? 0) >= TALL ? '<p></p>' : '') + row('data-restart', '<i class="tag" aria-hidden="true">?</i>')
+    : options[next].map((a) => row(`data-answer="${a}"`, '')).join('')
+  const put = (b: Element, name: string, detail: string) => { b.querySelector('b')!.textContent = name; b.querySelector('small')!.textContent = detail }
+  for (const b of picks.querySelectorAll<HTMLElement>('button')) {
+    const { id, answer } = b.dataset
+    if (answer) put(b, ...words.answers[answer as Answer])
+    else if (id) {
+      const g = guides.find((x) => x.id === id)!
+      put(b, g.name, g.use)
+      picture(g, b.querySelector('canvas')!)
+    } else put(b, words.restart, words.whichDetail)
+  }
+  const note = picks.querySelector('p')
+  if (note) note.textContent = words.tall
+  picks.querySelector('button')!.focus({ preventScroll: true })
+  say([$('question').textContent, ...[...picks.querySelectorAll('[data-id] b, [data-answer] b')].map((b) => b.textContent)].join('. '))
+}
+picks.addEventListener('click', (e) => {
+  const b = (e.target as Element).closest('button')
+  if (!b) return
+  if (b.dataset.id) { location.hash = b.dataset.id; return }
+  answers = b.dataset.answer ? [...answers, b.dataset.answer as Answer] : []
+  ask()
+})
+function picture(g: Guide, to: HTMLCanvasElement): void {
+  const s = g.steps[g.steps.length - 1]
+  draw(renderer, s.scene(1), g.group === 'Ties' ? [5.6, 1] : [8.5, s.camera[1] * 0.75], -0.12)
+  to.getContext('2d')!.drawImage(canvas, 0, 0, 144, 144)
 }
 /** Small pictures of the finished knots, drawn once by the same renderer. */
 function thumbnails(): void {
@@ -108,9 +162,7 @@ function thumbnails(): void {
   const one = () => {
     const b = buttons.shift()
     if (!b || guide) { if (b) buttons.unshift(b); return b && setTimeout(one, 400) }
-    const g = guides.find((x) => x.id === b.dataset.id)!, s = g.steps[g.steps.length - 1]
-    draw(renderer, s.scene(1), g.group === 'Ties' ? [5.6, 1] : [8.5, s.camera[1] * 0.75], -0.12)
-    b.querySelector('canvas')!.getContext('2d')!.drawImage(canvas, 0, 0, 144, 144)
+    picture(guides.find((x) => x.id === b.dataset.id)!, b.querySelector('canvas')!)
     requestAnimationFrame(one)
   }
   one()
@@ -121,12 +173,13 @@ function show(): void {
   if (!guide) return
   const s = guide.steps[step]
   $('title').textContent = s.title
-  $('detail').textContent = s.detail
+  const detail = fill(s.detail, s.hang, height)
+  $('detail').textContent = detail
   $('count').textContent = words.of(step + 1, guide.steps.length)
   progress.querySelectorAll('li').forEach((li, i) => { li.className = i === step ? 'now' : i < step ? 'done' : '' })
   $('name').textContent = guide.name
   $('next').textContent = step === guide.steps.length - 1 ? words.again : words.next
-  say(`${s.title}. ${s.detail}`)
+  say(`${s.title}. ${detail}`)
 }
 function go(to: number): void {
   if (!guide) return
@@ -149,7 +202,9 @@ function route(): void {
   const was = opened
   guide = g
   opened = g?.id ?? ''
+  const which = !g && location.hash === '#which'
   document.body.classList.toggle('guide', !!g)
+  document.body.classList.toggle('asking', which)
   if (g) {
     $('name').textContent = g.name
     progress.replaceChildren(...g.steps.map(() => document.createElement('li')))
@@ -160,10 +215,15 @@ function route(): void {
     go(Number(params.get('step') ?? 1) - 1)
     last = performance.now()
     schedule()
+  } else if (which) {
+    if (!was) answers = []
+    asking = true
+    ask()
   } else {
     if ('speechSynthesis' in window) speechSynthesis.cancel()
     showLearned()
-    const b = list.querySelector<HTMLElement>(`[data-id="${was || guides[0].id}"]`)!
+    const b = asking && !was && !answers.length ? $('which') : list.querySelector<HTMLElement>(`[data-id="${was || guides[0].id}"]`)!
+    asking = false
     b.focus({ preventScroll: true })
     b.scrollIntoView({ block: 'center' })
   }
@@ -179,7 +239,12 @@ function hint(): void {
   h.classList.add('on')
   setTimeout(() => h.classList.remove('on'), 6000)
 }
-const close = () => { location.hash = '' }
+/** One step back: from a suggested lesson to the suggestions, from a question to the one before it. */
+const close = () => {
+  if (guide) location.hash = asking && answers.length ? 'which' : ''
+  else if (answers.length) { answers = answers.slice(0, -1); ask() }
+  else location.hash = ''
+}
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
 const ease = (t: number) => t * t * (3 - 2 * t)
@@ -211,8 +276,11 @@ function schedule(): void {
 addEventListener('keydown', (e) => {
   const button = e.target instanceof HTMLButtonElement
   if (!guide) {
+    const here = document.body.classList.contains('asking') ? picks : list
+    if (here === picks && (e.key === 'Escape' || e.key === 'Backspace' || e.key === 'ArrowLeft')) { e.preventDefault(); return close() }
+    if (document.activeElement?.id === 'height' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); return setHeight(e.key === 'ArrowRight' ? 1 : -1) }
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return
-    const all = [...list.querySelectorAll('button')], i = all.indexOf(document.activeElement as HTMLButtonElement)
+    const all = [...here.querySelectorAll('button')], i = all.indexOf(document.activeElement as HTMLButtonElement)
     all[Math.min(all.length - 1, Math.max(0, i + (e.key === 'ArrowDown' ? 1 : -1)))].focus({ preventScroll: true })
   } else if (e.key === 'ArrowRight') next()
   else if (e.key === 'ArrowLeft') back()
@@ -234,10 +302,10 @@ stage.addEventListener('pointermove', (e) => {
 })
 stage.addEventListener('pointercancel', () => { grab = null })
 stage.addEventListener('click', () => { if (!grab?.moved) setPlaying(!playing); grab = null })
-$('prev').addEventListener('click', back)
+$('prev').addEventListener('click', () => guide ? back() : close())
 $('next').addEventListener('click', next)
 $('play').addEventListener('click', () => setPlaying(!playing))
-$('all').addEventListener('click', close)
+$('all').addEventListener('click', () => { answers = []; close() })
 
 /** The glasses give exactly 600 x 600; anything else gets buttons and is scaled to fit. */
 function fit(): void {

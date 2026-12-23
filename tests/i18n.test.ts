@@ -41,6 +41,8 @@ describe('interface words', () => {
       const t = allWords.tr[key as keyof typeof allWords.tr]
       expect(typeof t, key).toBe(typeof value)
       if (typeof t === 'string') expect(t.trim(), key).not.toBe('')
+      else if (typeof t === 'object') expect(Object.keys(t)).toEqual(Object.keys(value))
+      else if (key === 'heightOn') expect((t as (a: number, b: number) => string)(180, 71)).toContain('180')
       else expect((t as (a: number, b: number) => string)(2, 5)).toMatch(/2.*5/)
     }
   })

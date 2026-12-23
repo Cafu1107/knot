@@ -24,21 +24,29 @@ header{position:absolute;inset:24px 24px auto;display:flex;align-items:center;ju
 #stage{display:none}
 .guide #stage{display:block}
 .guide.roomy #desk{display:flex}
-.guide #menu{display:none}
+.guide #menu,.asking #menu{display:none}
+#ask{display:none;min-height:600px;padding:24px 24px 0}
+.asking #ask{display:block}
+#ask h1{padding:0 12px 18px;font-size:30px;line-height:38px}
+#ask p{padding:4px 12px 14px;font-size:20px;line-height:27px;color:#e4e6eb}
+#answers [data-answer]{padding-left:28px}
+.asking #answers.many button{height:76px;margin-bottom:6px}
+.asking.roomy #desk{display:flex}
+.asking #play,.asking #next{display:none}
 #menu{position:relative;height:600px;padding:0 16px}
 #menu h1{position:absolute;z-index:1;inset:0 0 auto;height:84px;padding:22px 28px;font-size:30px;background:linear-gradient(#000 65%,transparent)}
 #done{float:right;margin-top:6px;font-size:20px;font-weight:600;color:#ffb347}
 #list{height:600px;overflow-y:auto;padding:88px 8px 96px;scrollbar-width:none;-webkit-mask:linear-gradient(#000 84%,transparent);mask:linear-gradient(#000 84%,transparent)}
 #list h2{font-size:20px;font-weight:600;color:#b0b3b8;margin:20px 8px 8px}
-#list button{display:flex;align-items:center;gap:18px;width:100%;height:96px;margin-bottom:8px;padding:0 20px 0 12px;border:0;border-radius:28px;background:#15171a;color:#fff;font-family:inherit;text-align:left;cursor:pointer;transition:background .3s}
-#list button>*{opacity:.85}
-#list button:focus,#list button:hover{background:#33373d;outline:2px solid #ffb347}
-#list button:focus>*{opacity:1}
-#list canvas{width:80px;height:80px;border-radius:20px;background:#000}
-#list svg{display:none;flex:none;width:36px;height:36px;margin-left:auto;padding:5px;border-radius:50%;background:#ffb347;fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-#list .learned svg{display:block}
-#list b{display:block;font-size:26px;line-height:32px}
-#list small{display:block;font-size:19px;line-height:26px;color:#e4e6eb}
+:is(#list,#answers) button{display:flex;align-items:center;gap:18px;width:100%;height:96px;margin-bottom:8px;padding:0 20px 0 12px;border:0;border-radius:28px;background:#15171a;color:#fff;font-family:inherit;text-align:left;cursor:pointer;transition:background .3s}
+:is(#list,#answers) button>*{opacity:.85}
+:is(#list,#answers) button:is(:focus,:hover){background:#33373d;outline:2px solid #ffb347}
+:is(#list,#answers) button:focus>*{opacity:1}
+:is(#list,#answers) canvas{width:80px;height:80px;border-radius:20px;background:#000}
+:is(#list,#answers) svg{display:none;flex:none;width:36px;height:36px;margin-left:auto;padding:5px;border-radius:50%;background:#ffb347;fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+:is(#list,#answers) .learned svg{display:block}
+:is(#list,#answers) b{display:block;font-size:26px;line-height:32px}
+:is(#list,#answers) small{display:block;font-size:19px;line-height:26px;color:#e4e6eb}
 .tag{flex:none;width:64px;height:36px;margin:0 8px;border:2px solid #b0b3b8;border-radius:18px;font-family:inherit;font-size:18px;font-weight:600;line-height:32px;font-style:normal;text-align:center;color:#fff}
 .switch{flex:none;width:64px;height:36px;margin:0 8px;border-radius:18px;background:#4a4d53;position:relative}
 .switch:after{content:"";position:absolute;inset:4px auto 4px 4px;width:28px;border-radius:50%;background:#fff;transition:left .2s}

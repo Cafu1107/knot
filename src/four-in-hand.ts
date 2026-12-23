@@ -80,7 +80,7 @@ const tightFeed = feed(downPath(0), tight, 9, between(13.9, 11.6))
 const narrowTight = N([...neckL.slice(0, 2), pt(-0.78, 1.72, -0.08, [-0.5, 0.2, 1]), pt(-0.3, 0.36 + y, 0, F, 0.85), pt(0, 0.02 + y, 0, F, 0.7), pt(0.02, -0.8 + y, 0, F), pt(0.02, -2, 0, F)])
 
 export const fourInHand = tie('four-in-hand', 'Four-in-hand', 'The everyday tie knot', [
-  { title: 'Wide end on your right', detail: 'Like in a mirror. Hang it 30 cm (12 in) lower.', wide: still(start), narrow: still(narrow0), camera: [23, -3.4], guide: 0, seconds: 1 },
+  { title: 'Wide end on your right', detail: 'Like in a mirror. Hang it {cm} cm ({in} in) lower.', hang: 30, wide: still(start), narrow: still(narrow0), camera: [23, -3.4], guide: 0, seconds: 1 },
   { title: 'Cross over the narrow end', detail: 'Wide end goes to your left', wide: [start, overMid, over], narrow: [narrow0, narrow1], camera: [16, -1.5], guide: 92, seconds: 1.8 },
   { title: 'Wrap behind', detail: 'Under the narrow end, back to your right', wide: [over, behindEdge, behindMid, behind], narrow: still(narrow1), camera: [14.5, -1.15], guide: 96, seconds: 2.4 },
   { title: 'Across the front', detail: 'Over the knot, to your left again', wide: [behind, frontEdge, frontMid, front], narrow: still(narrow1), camera: [14.5, -1.15], guide: 104, seconds: 2.4 },

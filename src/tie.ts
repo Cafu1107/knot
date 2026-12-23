@@ -10,6 +10,7 @@ export interface Move {
   /** Arrow: a sample of the wide end to follow, or a curve of its own */
   guide: number | [V3, V3, V3]
   seconds: number
+  hang?: number
 }
 
 export const smooth = (a: number, b: number, x: number) => {
@@ -51,7 +52,7 @@ export function tie(id: string, name: string, use: string, moves: Move[], twoFac
           })
         : line(guide[0], guide[1], guide[2], 40)
       return {
-        title: m.title, detail: m.detail, camera: m.camera, seconds: m.seconds,
+        title: m.title, detail: m.detail, camera: m.camera, seconds: m.seconds, hang: m.hang,
         scene(t) {
           const shown = guide && t < (typeof guide === 'number' ? 0.98 : 0.12) ? path() : undefined
           blend(m.wide, t, wide)

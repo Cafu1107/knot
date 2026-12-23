@@ -15,6 +15,8 @@ export interface Step {
   /** Distance and centre height of the camera */
   camera: [number, number]
   seconds: number
+  /** How many cm lower the wide end hangs, for {cm} and {in} in the text; adjusted to the wearer's height */
+  hang?: number
   scene(t: number): Scene
 }
 export interface Guide {

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- "Which knot?": two or three questions about the collar and the tie, or about the job of the rope, then one or two lessons to try.
+- Your height: the lessons say how low the wide end should hang for someone of your height (155 to 200 cm).
 - The offline cache is renewed with every build, so a new privacy text, icon or manifest reaches devices that already have the app.
 - Tests: every lesson has Turkish text for every step, switching languages round-trips, every step draws.
 - `node tools/bake.mjs --check` fails when a rope knot crosses in the wrong order or the baked data is stale; CI and the Pages deploy run it.
