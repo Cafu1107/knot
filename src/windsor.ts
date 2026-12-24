@@ -289,3 +289,24 @@ function kelvin(): Move[] {
   ]
 }
 export const kelvinKnot = tie('kelvin', 'Kelvin', 'A fuller four-in-hand, for thin ties', kelvin())
+
+/** The Victoria (Li Ro Li Ro Li Co T): the four-in-hand with one more turn round the narrow end. */
+function victoria(): Move[] {
+  const b1 = behind(crossed, first, 1, 0.22)
+  const a1 = across([...b1.fixed, ...hang(-1, 0.06, -0.2, B)], b1.fixed, 1, 0.42)
+  const b2 = behind(a1.hanging, a1.fixed.slice(0, -1), 1, 0.4)
+  const a2 = across([...b2.fixed, ...hang(-1, 0.06, -0.2, B)], b2.fixed, 1, 0.72)
+  const u = up(a2.hanging, a2.fixed, 1, 1.1, 0.72, 1.3)
+  const f = finish(u.hanging, u.fixed, 1, 1.1, 0.72, [...tightStart, ...tightEdge(1), ...tightTurn(1), ...tightBand(1)])
+  return [
+    begin(33), cross,
+    move('Wrap behind', 'Under the narrow end, back to your right', b1.poses, [14.5, -1.15], 2.4),
+    move('Across the front', 'Over the first turn, to your left', a1.poses, [14.5, -1.15], 2.6),
+    move('Wrap behind again', 'Under the narrow end, back to your right', b2.poses, [14.5, -1.15], 2.4),
+    move('Across the front again', 'Over both turns, to your left', a2.poses, [14.5, -1.15], 2.6),
+    move('Up through the neck loop', 'From behind, push the tip up and out', u.poses, [14, -0.8], 4.2, UP),
+    move('Down behind the front band', 'Tuck the tip through and pull it down', f.down, [14.5, -0.3], 4, DOWN),
+    tighten(f.tight),
+  ]
+}
+export const victoriaKnot = tie('victoria', 'Victoria', 'A long, thick four-in-hand', victoria())

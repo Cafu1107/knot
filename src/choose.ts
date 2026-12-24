@@ -12,7 +12,7 @@ export const options: Record<Question, Answer[]> = {
 
 /** A thin tie needs a bigger knot to fill the same collar, a thick one a smaller knot. */
 const ties: Record<string, string[]> = {
-  'narrow thin': ['kelvin', 'four-in-hand'],
+  'narrow thin': ['kelvin', 'victoria'],
   'narrow thick': ['oriental', 'four-in-hand'],
   'classic thin': ['half-windsor', 'pratt'],
   'classic thick': ['four-in-hand', 'nicky'],

@@ -95,6 +95,14 @@ const turkish: Record<string, Lesson> = {
     ['Önden geç', 'Düğümün üstünden, soluna'],
     ...tighten,
   ]],
+  victoria: ['Victoria', 'Uzun ve kalın bir basit düğüm', [
+    ...begin,
+    ['Arkadan dolan', 'Dar ucun altından, yine sağına'],
+    ['Önden geç', 'İlk turun üstünden, soluna'],
+    ['Bir daha arkadan dolan', 'Dar ucun altından, yine sağına'],
+    ['Bir daha önden geç', 'İki turun üstünden, soluna'],
+    ...tighten,
+  ]],
   'half-windsor': ['Yarım Windsor', 'Daha dolgun, çoğu yakaya uyar', [
     ...begin,
     ['Arkadan dolan', 'Dar ucun altından, yine sağına'],
