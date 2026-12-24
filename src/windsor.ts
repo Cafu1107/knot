@@ -29,8 +29,9 @@ function behind(from: Point[], fixed: Point[], s: Side, z: number): { poses: Pos
   }
 }
 
-/** From behind on one side, up the front and down into the neck loop, out behind on the other side. */
-function into(from: Point[], fixed: Point[], s: Side, z: number, top: number): { poses: Pose[]; fixed: Point[] } {
+/** From behind on one side, up the front and down into the neck loop, out behind on the other side (or, with `same`, on the side it came from). */
+function into(from: Point[], fixed: Point[], s: Side, z: number, top: number, same = false, deep = 0): { poses: Pose[]; fixed: Point[]; end: Point[] } {
+  const o = same ? -1 : 1
   const edge = pt(-0.48, -0.02, 0.04, L, 0.85)
   const path = (h: number) => flip([
     edge,
@@ -38,15 +39,16 @@ function into(from: Point[], fixed: Point[], s: Side, z: number, top: number): {
     pt(-0.12 - 0.12 * h, top - 0.12 + 0.9 * h, z * 0.8 + 0.16 * h, [0, 0.4 * (1 - h), 1], 0.75),
     pt(-0.03 - 0.06 * h, top + 0.04 + 1.25 * h, 0.06, U, 0.75),
     pt(0.02, top - 0.2 + 0.95 * h, -0.2, [0, 0.2, -1], 0.7),
-    pt(0.12, 0.6, -0.36, B, 0.7),
-    pt(0.46, 0.06, -0.38, B, 0.8),
+    pt(0.12 * o, 0.6, -0.36 - deep, B, 0.7),
+    pt(0.46 * o, 0.06, -0.38 - deep, B, 0.8),
   ], s)
-  const out = flip([pt(0.95, -0.7, -0.26, B), pt(1.4, -1.6, -0.15, B), pt(1.85, -2.6, -0.05, B)], s)
+  const out = flip([pt(0.95 * o, -0.7, -0.26, B), pt(1.4 * o, -1.6, -0.15, B), pt(1.85 * o, -2.6, -0.05, B)], s)
   const l0 = reach([...fixed, ...path(0)]) + 1.6, l1 = reach([...fixed, ...path(0)]) + 3.6
   const swing = W([...fixed, ...flip([pt(-0.5, -0.1, 0.1, [-0.7, -0.7, 0]), pt(-1.0, 0.1, 1.1, [0, -1, 0.2]), pt(-1.5, 0.5, 2.6, [0, -1, 0.4])], s)], l0)
   const lift = W([...fixed, ...flip([edge, pt(-0.3, 0.5, z + 0.1, F, 0.85), pt(-0.3, 1.7, z + 0.4, F), pt(-0.25, 3.4, z + 0.4, F)], s)], l0)
   return {
     fixed: [...fixed, ...path(0)],
+    end: [...fixed, ...path(0), ...out],
     poses: [W(from, l0), swing, lift, ...feed([...fixed, ...path(1.7), ...out], [...fixed, ...path(0), ...out], 9, (p, t) => W(p, l0 + (l1 - l0) * t))],
   }
 }
@@ -128,9 +130,9 @@ function finish(from: Point[], done: Point[], s: Side, top: number, z: number, t
 const narrowTight = N([...neckL.slice(0, 2), pt(-0.78, 1.72, -0.08, [-0.5, 0.2, 1]), pt(-0.32, 0.38 + y, 0, F, 0.85), pt(0, 0.02 + y, 0, F, 0.7), pt(0.02, -0.8 + y, 0, F), pt(0.02, -2, 0, F)])
 const tightStart = [...neckR.slice(0, 2), pt(0.78, 1.72, -0.08, [0.5, 0.2, 1]), pt(0.4, 0.44 + y, 0.06, F, 0.85), pt(0, 0.16 + y, 0.18, F, 0.85)]
 const tightEdge = (s: Side) => flip([pt(-0.32, 0.02 + y, 0.02, L, 0.7), pt(0, -0.02 + y, -0.16, B, 0.7)], s)
-const tightInto = (s: Side) => flip([
+const tightInto = (s: Side, o = 1, deep = 0) => flip([
   pt(-0.37, 0.02 + y, 0.04, L, 0.6), pt(-0.3, 0.24 + y, 0.28, F, 0.6), pt(-0.16, 0.46 + y, 0.2, [0, 0.4, 1], 0.55), pt(-0.06, 0.52 + y, 0.02, U, 0.5),
-  pt(0.02, 0.44 + y, -0.14, [0, 0.2, -1], 0.5), pt(0.12, 0.28 + y, -0.26, B, 0.5), pt(0.36, 0.06 + y, -0.24, B, 0.6),
+  pt(0.02, 0.44 + y, -0.14, [0, 0.2, -1], 0.5), pt(0.12 * o, 0.28 + y, -0.26 - deep, B, 0.5), pt(0.36 * o, 0.06 + y, -0.24 - deep, B, 0.6),
 ], s)
 const tightBand = (s: Side) => flip([
   pt(0.47, 0.04 + y, 0.04, R, 0.95), pt(0.32, 0.05 + y, 0.5, F, 1.15), pt(0, 0.03 + y, 0.62, F, 1.25), pt(-0.32, 0.05 + y, 0.51, F, 1.15), pt(-0.47, 0.07 + y, 0.06, L, 0.95),
@@ -225,23 +227,27 @@ function insideOut() {
   }
 }
 
-function pratt(): Move[] {
+/** Two knots that start alike (Lo Ci) and part at the neck loop: the Pratt comes back out on the side it went in from, the Nicky on the other. */
+function prattOrNicky(same: boolean): Move[] {
   const { under, underEnd, tightUnder, opening, step, closing } = insideOut()
-  const i = into(underEnd, under, 1, 0.48, 0.95)
-  const intoEnd = [...i.fixed, pt(0.95, -0.7, -0.26, B), pt(1.4, -1.6, -0.15, B), pt(1.85, -2.6, -0.05, B)]
-  const a = across(intoEnd, i.fixed, 1, 0.82)
-  const u = up(a.hanging, a.fixed, 1, 1.12, 0.82, 1.3)
-  const f = finish(u.hanging, u.fixed, 1, 1.12, 0.82, [...tightUnder, ...tightInto(1), ...tightBand(1)])
+  const s: Side = same ? -1 : 1
+  const i = into(underEnd, under, 1, 0.48, 0.95, same)
+  const a = across(i.end, i.fixed, s, 0.82)
+  const u = up(a.hanging, a.fixed, s, 1.12, 0.82, 1.3)
+  const f = finish(u.hanging, u.fixed, s, 1.12, 0.82, [...tightUnder, ...tightInto(1, same ? -1 : 1), ...tightBand(s)])
   return [
     ...opening('Seam side out, like in a mirror. Hang it {cm} cm ({in} in) lower.', 30),
-    step('Up and into the neck loop', 'Over the front, down behind, out to your right', i.poses, [15, -0.3], 4.2),
-    step('Across the front', 'Over the knot, to your left', a.poses, [14.5, -1.15], 2.6),
+    step('Up and into the neck loop', `Over the front, down behind, ${same ? 'back out to your left' : 'out to your right'}`, i.poses, [15, -0.3], 4.2),
+    step('Across the front', `Over the knot, to your ${same ? 'right' : 'left'}`, a.poses, [14.5, -1.15], 2.6),
     step('Up through the neck loop', 'From behind, push the tip up and out', u.poses, [14, -0.8], 4.2, UP),
     step('Down behind the front band', 'Tuck the tip through and pull it down', f.down, [14.5, -0.3], 4, DOWN),
     closing(f.tight),
   ]
 }
-export const prattKnot = tie('pratt', 'Pratt', 'Neat and medium, also called the Shelby', pratt())
+/** Lo Ci Lo Ri Co T */
+export const prattKnot = tie('pratt', 'Pratt', 'Neat and medium, also called the Shelby', prattOrNicky(true))
+/** Lo Ci Ro Li Co T */
+export const nickyKnot = tie('nicky', 'Nicky', 'Like the Pratt, but easier to undo', prattOrNicky(false))
 
 /** The Oriental (small knot, Lo Ri Co T): the Pratt's start, then straight across and through. */
 function oriental(): Move[] {
@@ -259,6 +265,11 @@ function oriental(): Move[] {
 }
 export const orientalKnot = tie('oriental', 'Oriental', 'The smallest, for thick ties', oriental())
 
+const tightTurn = (s: Side) => flip([
+  pt(0.4, 0.04 + y, 0.02, R, 0.8), pt(0.24, 0.04 + y, 0.28, F, 0.85), pt(0, 0.03 + y, 0.34, F, 0.9), pt(-0.26, 0.04 + y, 0.26, F, 0.85),
+  pt(-0.4, 0.04 + y, 0.02, L, 0.75), pt(0, 0 + y, -0.24, B, 0.7),
+], s)
+
 /** The Kelvin (Lo Ri Lo Ri Co T): the Oriental with one more turn round the narrow end. */
 function kelvin(): Move[] {
   const { under, underEnd, tightUnder, opening, step, closing } = insideOut()
@@ -266,11 +277,7 @@ function kelvin(): Move[] {
   const b = behind(a1.hanging, a1.fixed.slice(0, -1), -1, 0.4)
   const a2 = across([...b.fixed, ...hang(1, 0.06, -0.2, B)], b.fixed, -1, 0.72)
   const u = up(a2.hanging, a2.fixed, -1, 1.1, 0.72, 1.3)
-  const turn = flip([
-    pt(0.4, 0.04 + y, 0.02, R, 0.8), pt(0.24, 0.04 + y, 0.28, F, 0.85), pt(0, 0.03 + y, 0.34, F, 0.9), pt(-0.26, 0.04 + y, 0.26, F, 0.85),
-    pt(-0.4, 0.04 + y, 0.02, L, 0.75), pt(0, 0 + y, -0.24, B, 0.7),
-  ], -1)
-  const f = finish(u.hanging, u.fixed, -1, 1.1, 0.72, [...tightUnder, ...turn, ...tightBand(-1)])
+  const f = finish(u.hanging, u.fixed, -1, 1.1, 0.72, [...tightUnder, ...tightTurn(-1), ...tightBand(-1)])
   return [
     ...opening('Seam side out, like in a mirror. Hang it {cm} cm ({in} in) lower.', 33),
     step('Across the front', 'Over the narrow end, to your right', a1.poses, [14.5, -1.15], 2.6),

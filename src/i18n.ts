@@ -84,6 +84,13 @@ const turkish: Record<string, Lesson> = {
   pratt: ['Pratt', 'Düzgün ve orta boy, Shelby de denir', [
     ['Geniş uç sağında, ters', 'Dikiş dışarıda, ayna gibi. {cm} cm daha aşağı sarksın.'],
     ['Dar ucun altından geç', 'Geniş uç soluna gider'],
+    ['Yukarı ve boyun halkasına', 'Önden, arkadan aşağı, yine soluna çıkar'],
+    ['Önden geç', 'Düğümün üstünden, sağına'],
+    ...tighten,
+  ]],
+  nicky: ['Nicky', 'Pratt gibi, ama daha kolay çözülür', [
+    ['Geniş uç sağında, ters', 'Dikiş dışarıda, ayna gibi. {cm} cm daha aşağı sarksın.'],
+    ['Dar ucun altından geç', 'Geniş uç soluna gider'],
     ['Yukarı ve boyun halkasına', 'Önden, arkadan aşağı, sağına çıkar'],
     ['Önden geç', 'Düğümün üstünden, soluna'],
     ...tighten,

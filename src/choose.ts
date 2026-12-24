@@ -15,7 +15,7 @@ const ties: Record<string, string[]> = {
   'narrow thin': ['kelvin', 'four-in-hand'],
   'narrow thick': ['oriental', 'four-in-hand'],
   'classic thin': ['half-windsor', 'pratt'],
-  'classic thick': ['four-in-hand', 'pratt'],
+  'classic thick': ['four-in-hand', 'nicky'],
   'wide thin': ['windsor', 'half-windsor'],
   'wide thick': ['half-windsor', 'pratt'],
 }
