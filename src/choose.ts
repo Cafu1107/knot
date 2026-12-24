@@ -16,7 +16,7 @@ const ties: Record<string, string[]> = {
   'narrow thick': ['oriental', 'four-in-hand'],
   'classic thin': ['half-windsor', 'pratt'],
   'classic thick': ['four-in-hand', 'nicky'],
-  'wide thin': ['windsor', 'half-windsor'],
+  'wide thin': ['windsor', 'plattsburgh'],
   'wide thick': ['half-windsor', 'pratt'],
 }
 const jobs: Record<string, string[]> = {

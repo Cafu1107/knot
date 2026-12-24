@@ -249,6 +249,26 @@ export const prattKnot = tie('pratt', 'Pratt', 'Neat and medium, also called the
 /** Lo Ci Ro Li Co T */
 export const nickyKnot = tie('nicky', 'Nicky', 'Like the Pratt, but easier to undo', prattOrNicky(false))
 
+/** The Plattsburgh (Lo Ci Ro Ci Lo Ri Co T): once round each side of the neck loop, a wide cone. */
+function plattsburgh(): Move[] {
+  const { under, underEnd, tightUnder, opening, step, closing } = insideOut()
+  const i1 = into(underEnd, under, 1, 0.44, 0.95)
+  const i2 = into(i1.end, i1.fixed, -1, 0.58, 1.1, false, 0.1)
+  const a = across(i2.end, i2.fixed, -1, 0.92)
+  const u = up(a.hanging, a.fixed, -1, 1.26, 0.92, 1.3)
+  const f = finish(u.hanging, u.fixed, -1, 1.26, 0.92, [...tightUnder, ...tightInto(1), ...tightInto(-1, 1, 0.06), ...tightBand(-1)])
+  return [
+    ...opening('Seam side out, like in a mirror. Hang it {cm} cm ({in} in) lower.', 35),
+    step('Up and into the neck loop', 'Over the front, down behind, out to your right', i1.poses, [15, -0.3], 4.2),
+    step('Again from the right', 'Up the front, into the loop, out to your left', i2.poses, [15, -0.3], 4.2),
+    step('Across the front', 'Over the knot, to your right', a.poses, [14.5, -1.15], 2.6),
+    step('Up through the neck loop', 'From behind, push the tip up and out', u.poses, [14, -0.8], 4.2, UP),
+    step('Down behind the front band', 'Tuck the tip through and pull it down', f.down, [14.5, -0.3], 4, DOWN),
+    closing(f.tight),
+  ]
+}
+export const plattsburghKnot = tie('plattsburgh', 'Plattsburgh', 'A wide cone, for thin ties', plattsburgh())
+
 /** The Oriental (small knot, Lo Ri Co T): the Pratt's start, then straight across and through. */
 function oriental(): Move[] {
   const { under, underEnd, tightUnder, opening, step, closing } = insideOut()
