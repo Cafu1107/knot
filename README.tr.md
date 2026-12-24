@@ -24,11 +24,12 @@ Knot, Meta Ray-Ban Display gözlüğün 600×600 ekranı için küçük bir web 
 | Yarım Windsor | Camadan bağı |
 | Windsor | İki yarım kroç |
 | Pratt (Shelby) | Gergi bağı |
-| Kelvin | Kazık bağı |
-| Oriental | Iskota bağı |
-| Papyon | Balıkçı düğümü |
-| | Sekiz düğümü |
-| | Yanlış camadan (sık yapılan hata, camadan bağının yanında) |
+| Nicky | Kazık bağı |
+| Kelvin | Iskota bağı |
+| Victoria | Balıkçı düğümü |
+| Plattsburgh | Sekiz düğümü |
+| Oriental | Yanlış camadan (sık yapılan hata, camadan bağının yanında) |
+| Papyon |  |
 
 **Hangi düğüm?** (listenin başında) yakanı ve kravatını ya da ipin ne işe yarayacağını sorar, bir iki ders önerir. **Boyun** ayarını seçersen kravat dersleri geniş ucun ne kadar aşağıdan başlayacağını söyler. Ortalama vücut oranlarından hesaplanır, başlangıç noktası olarak gör.
 

@@ -26,11 +26,12 @@ Knot is a small web app for the 600×600 display of Meta Ray-Ban Display glasses
 | Half Windsor | Square knot |
 | Windsor | Two half hitches |
 | Pratt (Shelby) | Taut-line hitch |
-| Kelvin | Clove hitch |
-| Oriental | Sheet bend |
-| Bow tie | Fisherman's knot |
-| | Figure-eight |
-| | Granny knot (the common mistake, next to the square knot) |
+| Nicky | Clove hitch |
+| Kelvin | Sheet bend |
+| Victoria | Fisherman's knot |
+| Plattsburgh | Figure-eight |
+| Oriental | Granny knot (the common mistake, next to the square knot) |
+| Bow tie |  |
 
 **Which knot?** (first in the list) asks about your collar and tie, or what the rope has to do, and suggests one or two lessons. Set **Your height** and the tie lessons say how low the wide end should start. It is worked out from average body proportions, so treat it as a starting point.
 
@@ -65,6 +66,7 @@ Open a lesson directly with its id, for example `#bowline`.
 
 - **No framework and no 3D library.** A small WebGL2 renderer draws the ties as ribbons and the ropes as tubes. The build is about 80 kB (about 47 kB gzipped).
 - **Ties** are a few control points per step, laid along a curve with a fixed length. In-between poses are blended to make each move.
+  - A test reads the moves off the drawn tie and compares them with the knot's sequence in Fink and Mao's *The 85 Ways to Tie a Tie* (for example `Li Ro Li Co T` for the four-in-hand). The bow tie is not in that list and was checked by eye.
 - **Ropes** are drawn loose with their crossings in [tools/knots.mjs](tools/knots.mjs). Then [tools/bake.mjs](tools/bake.mjs) tightens them in a small rope simulation, so the rope never passes through itself. Its output is [src/rope-data.ts](src/rope-data.ts).
   - The simulation cannot prove a knot is the right one. Each knot's over and under order was checked by hand against its definition.
   - `node tools/bake.mjs --check` (run by CI and before every deploy) fails if a rope crosses differently: the figure eight and the square knot against their standard order, the other five against the order pinned when they were checked. It also fails if `src/rope-data.ts` is older than the layouts.
@@ -75,7 +77,7 @@ Open a lesson directly with its id, for example `#bowline`.
 ## Tests
 
 ```sh
-npm test                       # Turkish text for every step, every lesson draws
+npm test                       # ties follow their definition, Turkish text for every step, every lesson draws
 node tools/bake.mjs --check    # rope knots cross the right way, baked data is current
 node tools/budget.mjs          # after a build: JS + CSS under 100 kB gzipped
 ```

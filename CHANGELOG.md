@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Fixed: the Pratt lesson showed a different knot, the Nicky.** After the neck loop the wide end has to come back out on your left and then cross the front to your right. It went the other way. If you learned the Pratt here before, please watch it again.
+- Three new lessons: the Nicky (the old Pratt animation under its right name), the Victoria and the Plattsburgh.
+- A test now reads the moves of every tie lesson off the drawing and compares them with the published sequence of that knot.
+
 ## 0.2.0 - 2026-12-23
 
 The first published release.
